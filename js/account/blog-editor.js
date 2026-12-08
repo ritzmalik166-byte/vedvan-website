@@ -17,7 +17,7 @@
   var saving = false;
 
   var MAX_MB = 5;
-  var FIELDS = ["title", "slug", "excerpt", "imageAlt", "metaTitle", "metaDescription", "status"];
+  var FIELDS = ["title", "slug", "excerpt", "category", "imageAlt", "metaTitle", "metaDescription", "status"];
 
   /* ---------------- helpers ---------------- */
   var toastTimer;
@@ -214,6 +214,7 @@
     $("slug").value = b.blogSlug || "";
     slugTouched = true;
     $("excerpt").value = b.excerpt || "";
+    $("category").value = b.category || "";
     $("imageAlt").value = b.imageAlt || "";
     $("metaTitle").value = b.metaTitle && b.metaTitle !== b.title.slice(0, 70) ? b.metaTitle : "";
     $("metaDescription").value = b.metaDescription && b.metaDescription !== (b.excerpt || "").slice(0, 170) ? b.metaDescription : "";
@@ -371,6 +372,7 @@
     fd.append("title", title);
     fd.append("content", getContent());
     fd.append("excerpt", $("excerpt").value.trim());
+    fd.append("category", $("category").value);
     fd.append("imageAlt", $("imageAlt").value.trim());
     fd.append("metaTitle", $("metaTitle").value.trim());
     fd.append("metaDescription", $("metaDescription").value.trim());
@@ -424,7 +426,7 @@
     keywords = [];
     slugTouched = false;
     history.replaceState(null, "", location.pathname);
-    ["title", "slug", "excerpt", "imageAlt", "metaTitle", "metaDescription", "kw-input"].forEach(function (id) {
+    ["title", "slug", "excerpt", "category", "imageAlt", "metaTitle", "metaDescription", "kw-input"].forEach(function (id) {
       $(id).value = "";
     });
     $("status").value = "draft";
@@ -667,6 +669,7 @@
       });
     });
     $("imageAlt").addEventListener("input", markDirty);
+    $("category").addEventListener("change", markDirty);
     $("status").addEventListener("change", function () {
       updateButtons();
       markDirty();

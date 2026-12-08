@@ -47,6 +47,7 @@
     title: "Title",
     blogSlug: "URL",
     status: "Status",
+    category: "Category",
     content: "Content",
     excerpt: "Excerpt",
     imageAlt: "Image text",
