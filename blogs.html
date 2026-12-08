@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="assets/home/logos/vedvan_icon.png" />
+    <link rel="preload" href="assets/fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/roboto-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/blog.css" />
+    <title>Blogs | Vedvan</title>
+    <meta name="description" content="Stories, guides and reflections from Vedvan: nature, preventive wellness and elemental living." />
+    <meta property="og:title" content="The Vedvan Blog" />
+    <meta property="og:description" content="Stories, guides and reflections from Vedvan: nature, preventive wellness and elemental living." />
+    <meta property="og:image" content="assets/images/hero-yoga-pond.jpg" />
+    <script src="js/env.js" defer></script>
+    <script src="js/account/api.js" defer></script>
+    <script src="js/blog/common.js" defer></script>
+    <script src="js/blog/blogs.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header" id="site-header">
+      <div class="container site-header__bar">
+        <a class="site-header__logo" href="index.html"><img src="assets/logos/new-yellow-logo.png" alt="Vedvan — Elemental living" width="191" height="61" /></a>
+        <nav class="site-nav" aria-label="Primary">
+          <ul>
+            <li><a href="index.html#intro">OUR STORY</a></li>
+            <li><a href="index.html#experience">EXPERIENCE</a></li>
+            <li><a href="index.html#wellness-community">WELLNESS</a></li>
+            <li><a href="index.html#community">RESIDENCES</a></li>
+          </ul>
+          <a class="cta" href="index.html#private-visit">PRIVATE VISIT</a>
+        </nav>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
+      <div class="mobile-menu" id="mobile-menu">
+        <div>
+          <nav class="container" aria-label="Mobile">
+            <a href="index.html#intro">OUR STORY</a>
+            <a href="index.html#experience">EXPERIENCE</a>
+            <a href="index.html#wellness-community">WELLNESS</a>
+            <a href="index.html#community">RESIDENCES</a>
+            <a class="cta" href="index.html#private-visit">PRIVATE VISIT</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="journal-hero" style="background-image: url('assets/images/hero-yoga-pond.jpg')">
+        <div class="container">
+          <p class="eyebrow">The Vedvan Blog</p>
+          <h1>Stories rooted in nature</h1>
+          <p>Reflections on wellness, slow living and the five elements, from the people building a life closer to the earth.</p>
+        </div>
+      </section>
+
+      <div class="container journal-tools">
+        <form class="tools" id="tools" role="search" onsubmit="return false">
+          <label class="search">
+            <span class="sr-only">Search blogs by title</span>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8" /><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+            <input type="search" id="search" placeholder="Search articles by title…" autocomplete="off" maxlength="100" />
+            <button class="search__clear" type="button" id="search-clear" aria-label="Clear search" hidden>×</button>
+          </label>
+          <div class="sort" role="group" aria-label="Sort by date">
+            <button type="button" data-sort="newest" aria-pressed="true">Newest first</button>
+            <button type="button" data-sort="oldest" aria-pressed="false">Oldest first</button>
+          </div>
+        </form>
+      </div>
+
+      <section class="journal container" aria-labelledby="results-note">
+        <p class="results-note" id="results-note" aria-live="polite"></p>
+        <div class="post-grid" id="posts"></div>
+        <nav class="pagination" id="pagination" aria-label="Pages"></nav>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <a class="site-footer__logo" href="index.html"><img src="assets/logos/new-yellow-logo.png" alt="Vedvan — Elemental living" width="266" height="85" loading="lazy" /></a>
+        <nav aria-label="Footer">
+          <ul>
+            <li><a href="index.html#intro">Our story</a></li>
+            <li><a href="index.html#experience">Experience</a></li>
+            <li><a href="index.html#wellness-community">Wellness</a></li>
+            <li><a href="index.html#community">Residences</a></li>
+            <li><a href="index.html#private-visit">Private visit</a></li>
+          </ul>
+        </nav>
+        <ul class="socials" aria-label="Social media">
+          <li><a href="#" aria-label="Instagram"><img src="assets/icons/instagram.svg" alt="" /></a></li>
+          <li><a href="#" aria-label="Facebook"><img src="assets/icons/facebook.svg" alt="" /></a></li>
+          <li><a href="#" aria-label="YouTube"><img src="assets/icons/youtube.svg" alt="" /></a></li>
+          <li><a href="#" aria-label="LinkedIn"><img src="assets/icons/linkedin.svg" alt="" /></a></li>
+          <li><a href="#" aria-label="X (Twitter)"><img src="assets/icons/x.svg" alt="" /></a></li>
+        </ul>
+        <div class="site-footer__legal">
+          <p>© 2026 Vedvan. All Rights Reserved. Digital Media Planned by Ritz Media World.</p>
+          <p>Privacy Policy &nbsp;•&nbsp; Terms &amp; Conditions</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

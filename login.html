@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-root="">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Log in | Vedvan</title>
+    <link rel="icon" href="assets/home/logos/vedvan_icon.png" />
+    <link rel="stylesheet" href="css/account.css" />
+    <script src="js/env.js" defer></script>
+    <script src="js/account/api.js" defer></script>
+    <script src="js/account/auth.js" defer></script>
+  </head>
+  <body data-page="login">
+    <main class="auth">
+      <aside class="auth__visual" style="background-image: url('assets/images/hero-yoga-pond.jpg')">
+        <img src="assets/logos/new-yellow-logo.png" alt="Vedvan" />
+        <div>
+          <p class="auth__quote">Welcome back to Vedvan.</p>
+          <p class="auth__sub">Log in to manage content, enquiries and your profile.</p>
+        </div>
+      </aside>
+
+      <section class="auth__panel">
+        <div class="auth__card">
+          <img class="auth__logo" src="assets/logos/new-green-logo.png" alt="Vedvan" />
+          <p class="eyebrow">Team access</p>
+          <h1 class="title">Log in</h1>
+          <p class="lead">Use your email or username and password.</p>
+
+          <div class="alert" id="alert" role="alert" hidden></div>
+
+          <form class="form" id="login-form" novalidate>
+            <div class="field">
+              <label for="identifier">Email or username</label>
+              <input id="identifier" name="identifier" type="text" autocomplete="username" required />
+            </div>
+            <div class="field">
+              <label for="password">Password</label>
+              <div class="password-wrap">
+                <input id="password" name="password" type="password" autocomplete="current-password" required />
+                <button type="button" class="password-toggle" data-toggle-password="password">Show</button>
+              </div>
+            </div>
+            <button class="btn btn--primary btn--block" type="submit">Log in</button>
+          </form>
+
+          <p class="alt-link">New to the team? <a href="signup.html">Create an account</a></p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

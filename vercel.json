@@ -2,5 +2,10 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "buildCommand": "npm run build",
-  "outputDirectory": "."
+  "outputDirectory": ".",
+  "cleanUrls": false,
+  "rewrites": [
+    { "source": "/:slug([a-z0-9]+(?:-[a-z0-9]+)*).html", "destination": "/blog.html" },
+    { "source": "/:slug([a-z0-9]+(?:-[a-z0-9]+)*)", "destination": "/blog.html" }
+  ]
 }

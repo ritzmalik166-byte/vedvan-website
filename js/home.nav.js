@@ -114,3 +114,23 @@ document.querySelectorAll(".bubble-btn").forEach((btn) => {
   btn.addEventListener("pointerenter", setOrigin);
   btn.addEventListener("pointerleave", setOrigin);
 });
+
+// Private visit form → POST /api/enquiries. Validation, errors under each field and the
+// brochure download are in js/enquiry.js (same rules as the API).
+if (visitForm && window.VedvanEnquiry) {
+  const visitStatus = document.getElementById("visit-status");
+  window.VedvanEnquiry.attach(visitForm, {
+    names: { type: "request_type", name: "name", phone: "phone", email: "email", date: "preferred_date" },
+    wrap: (input) => input.closest(".visit-field-name, .visit-field-phone, .visit-field-email, .visit-field-date"),
+    status: visitStatus,
+    button: document.getElementById("visit-submit"),
+    label: visitForm.querySelector(".js-visit-submit-label"),
+    source: "home",
+    onSuccess: (message) => {
+      visitStatus.textContent = message;
+      visitStatus.classList.remove("is-error");
+      visitStatus.classList.add("is-success");
+      visitStatus.hidden = false;
+    },
+  });
+}

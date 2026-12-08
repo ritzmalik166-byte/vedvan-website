@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Dashboard | Vedvan</title>
+    <link rel="icon" href="../../assets/home/logos/vedvan_icon.png" />
+    <link rel="stylesheet" href="../../css/account.css" />
+    <script src="../../js/env.js" defer></script>
+    <script src="../../js/account/api.js" defer></script>
+    <script src="../../js/account/dashboard.js" defer></script>
+    <script src="../../js/account/dashboard.blogs.js" defer></script>
+    <script src="../../js/account/dashboard.enquiries.js" defer></script>
+  </head>
+  <body>
+    <div class="loader" id="loader">Loading your dashboard…</div>
+
+    <div class="dash" id="app" hidden>
+      <aside class="dash__side">
+        <a class="dash__brand" href="#profile"><img src="../../assets/logos/new-yellow-logo.png" alt="Vedvan" /></a>
+        <nav class="dash__nav" id="nav">
+          <a href="#overview" data-admin>Overview</a>
+          <a href="#profile">My profile</a>
+          <a href="#users" data-admin>Users <span class="badge badge--gold" id="nav-pending" hidden></span></a>
+          <a href="#blogs" data-feature="blogs" hidden>Blogs</a>
+          <a href="#blog-analytics" data-feature="analytics" hidden>Blog analytics</a>
+          <a href="#blog-activity" data-feature="activity" hidden>Blog activity</a>
+          <a href="#enquiries" data-feature="enquiries" hidden>Enquiries <span class="badge badge--gold" id="nav-enquiries" title="New enquiries" hidden></span></a>
+          <a href="#permissions" data-admin>Permissions</a>
+          <a href="#notifications" data-admin>Notifications <span class="badge badge--gold" id="nav-unread" hidden></span></a>
+        </nav>
+        <div class="dash__me">
+          <div class="avatar avatar--sm" id="side-avatar"></div>
+          <div style="min-width: 0; flex: 1">
+            <div id="side-name" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis"></div>
+            <small id="side-role"></small>
+          </div>
+          <button class="btn btn--ghost btn--sm" style="color: var(--cream); border-color: rgba(255, 255, 255, 0.25)" data-logout>Log out</button>
+        </div>
+      </aside>
+
+      <main class="dash__main">
+        <!-- ============ Overview (admin) ============ -->
+        <section data-view="overview" hidden>
+          <div class="dash__top">
+            <div>
+              <h1>Overview</h1>
+              <p id="greeting"></p>
+            </div>
+            <button class="btn btn--ghost btn--sm" data-logout>Log out</button>
+          </div>
+
+          <!-- Profile hero -->
+          <div class="ov-hero">
+            <div class="ov-hero__avatar" id="ov-avatar"></div>
+            <div class="ov-hero__body">
+              <span class="ov-hero__eyebrow" id="ov-role"></span>
+              <h2 class="ov-hero__name" id="ov-name"></h2>
+              <p class="ov-hero__handle" id="ov-handle"></p>
+              <p class="ov-hero__bio" id="ov-bio"></p>
+            </div>
+            <a class="btn btn--gold btn--sm ov-hero__edit" href="#profile">Edit profile</a>
+          </div>
+
+          <!-- Blog analytics (bento grid) -->
+          <div class="ov-analytics" data-feature="analytics" hidden>
+            <div class="ov-analytics__head">
+              <div>
+                <h2>Blog analytics</h2>
+                <p id="ov-range-label">How often your articles are read.</p>
+              </div>
+              <div class="ov-analytics__tools">
+                <div class="tabs" id="ov-range" style="margin: 0">
+                  <button data-days="7">7 days</button>
+                  <button data-days="30" class="is-active">30 days</button>
+                  <button data-days="90">90 days</button>
+                </div>
+                <a class="btn btn--ghost btn--sm" href="#blog-analytics">Full report</a>
+              </div>
+            </div>
+            <div class="bento" id="ov-bento">
+              <div class="stat bento__kpi"><span>Views</span><strong id="ov-views">–</strong></div>
+              <div class="stat bento__kpi"><span>Unique views</span><strong id="ov-unique">–</strong></div>
+              <div class="stat bento__kpi"><span>Readers</span><strong id="ov-visitors">–</strong></div>
+              <div class="stat bento__kpi"><span>All-time views</span><strong id="ov-alltime">–</strong><small id="ov-blogcount"></small></div>
+              <div class="card bento__chart">
+                <div class="card__head">
+                  <div><h2>Views per day</h2><p>Hover or tap the chart to see each day.</p></div>
+                  <div class="legend" aria-hidden="true">
+                    <span><i class="legend__line"></i>Views</span>
+                    <span><i class="legend__line legend__line--dash"></i>Unique views</span>
+                  </div>
+                </div>
+                <div class="chart" id="ov-chart"></div>
+              </div>
+              <div class="card bento__top">
+                <div class="card__head"><div><h2>Most read</h2><p>Top blogs in this period.</p></div></div>
+                <ol class="top-list" id="ov-top"></ol>
+              </div>
+              <div class="card bento__devices">
+                <div class="card__head"><div><h2>Devices</h2><p>Readers by device type.</p></div></div>
+                <ul class="bar-list" id="ov-devices"></ul>
+              </div>
+            </div>
+          </div>
+
+          <h2 class="ov-section-title">Team</h2>
+          <div class="grid-stats">
+            <div class="stat"><span>Waiting for approval</span><strong id="stat-pending">–</strong></div>
+            <div class="stat"><span>Active users</span><strong id="stat-active">–</strong></div>
+            <div class="stat"><span>Blocked</span><strong id="stat-blocked">–</strong></div>
+            <div class="stat"><span>Email not verified</span><strong id="stat-unverified">–</strong></div>
+            <div class="stat"><span>Unread notifications</span><strong id="stat-unread">–</strong></div>
+          </div>
+          <div class="two-col" style="grid-template-columns: 1fr">
+            <div class="card">
+              <div class="card__head">
+                <div>
+                  <h2>Waiting for approval</h2>
+                  <p>Users who verified their email and need your approval.</p>
+                </div>
+                <a class="btn btn--ghost btn--sm" href="#users" data-users-tab="pending">View all</a>
+              </div>
+              <div class="table-wrap"><table><tbody id="overview-pending"></tbody></table></div>
+            </div>
+            <div class="card">
+              <div class="card__head">
+                <div>
+                  <h2>Latest activity</h2>
+                  <p>Name, username, email and phone changes, and new sign-ups.</p>
+                </div>
+                <a class="btn btn--ghost btn--sm" href="#notifications">View all</a>
+              </div>
+              <ul class="notes" id="overview-notes"></ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ Profile ============ -->
+        <section data-view="profile" hidden>
+          <div class="dash__top">
+            <div>
+              <h1>My profile</h1>
+              <p>Your details as other team members see them.</p>
+            </div>
+            <button class="btn btn--ghost btn--sm" data-logout>Log out</button>
+          </div>
+
+          <div class="two-col">
+            <div class="card profile">
+              <div class="avatar" id="profile-avatar"></div>
+              <div class="avatar-actions">
+                <label class="btn btn--ghost btn--sm" for="avatar-input">Change photo</label>
+                <input class="sr-only" type="file" id="avatar-input" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" />
+                <button class="btn btn--ghost btn--sm" id="avatar-remove" hidden>Remove</button>
+              </div>
+              <h2 id="profile-name" style="margin-top: 16px"></h2>
+              <p class="handle" id="profile-handle"></p>
+              <span class="badge" id="profile-status"></span>
+              <p class="bio" id="profile-bio"></p>
+              <dl class="details" id="profile-details"></dl>
+            </div>
+
+            <div>
+              <div class="card">
+                <div class="card__head">
+                  <div>
+                    <h2>Edit details</h2>
+                    <p>Changes to your name, username or phone are shared with the admin.</p>
+                  </div>
+                </div>
+                <div class="alert" id="profile-alert" hidden></div>
+                <form class="form" id="profile-form" novalidate>
+                  <div class="form-row">
+                    <div class="field">
+                      <label for="p-fullName">Full name</label>
+                      <input id="p-fullName" name="fullName" maxlength="100" required />
+                    </div>
+                    <div class="field">
+                      <label for="p-userName">Username</label>
+                      <input id="p-userName" name="userName" minlength="3" maxlength="30" required />
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="p-phone">Phone</label>
+                    <input id="p-phone" name="phone" type="tel" />
+                  </div>
+                  <div class="field">
+                    <label for="p-userBio">Bio</label>
+                    <textarea id="p-userBio" name="userBio" maxlength="300"></textarea>
+                    <span class="hint"><span id="bio-count">0</span>/300</span>
+                  </div>
+                  <div><button class="btn btn--primary" type="submit">Save changes</button></div>
+                </form>
+              </div>
+
+              <div class="card">
+                <div class="card__head">
+                  <div>
+                    <h2>Email address</h2>
+                    <p>Current: <strong id="current-email"></strong>. We'll send a code to the new address to confirm it.</p>
+                  </div>
+                </div>
+                <div class="alert" id="email-alert" hidden></div>
+                <form class="form" id="email-form" novalidate>
+                  <div class="form-row">
+                    <div class="field">
+                      <label for="e-newEmail">New email</label>
+                      <input id="e-newEmail" name="newEmail" type="email" required />
+                    </div>
+                    <div class="field">
+                      <label for="e-password">Current password</label>
+                      <input id="e-password" name="password" type="password" autocomplete="current-password" required />
+                    </div>
+                  </div>
+                  <div><button class="btn btn--primary" type="submit">Send code</button></div>
+                </form>
+                <form class="form" id="email-otp-form" hidden novalidate>
+                  <div class="field">
+                    <label for="e-otp">Code sent to <span id="e-pending"></span></label>
+                    <input class="otp-input" id="e-otp" name="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required />
+                  </div>
+                  <div style="display: flex; gap: 10px">
+                    <button class="btn btn--primary" type="submit">Confirm new email</button>
+                    <button class="btn btn--ghost" type="button" id="email-cancel">Cancel</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="card">
+                <div class="card__head"><div><h2>Password</h2><p>You'll stay logged in on this device.</p></div></div>
+                <div class="alert" id="password-alert" hidden></div>
+                <form class="form" id="password-form" novalidate>
+                  <div class="form-row">
+                    <div class="field">
+                      <label for="pw-current">Current password</label>
+                      <input id="pw-current" name="currentPassword" type="password" autocomplete="current-password" required />
+                    </div>
+                    <div class="field">
+                      <label for="pw-new">New password</label>
+                      <input id="pw-new" name="newPassword" type="password" autocomplete="new-password" minlength="8" required />
+                    </div>
+                  </div>
+                  <div><button class="btn btn--primary" type="submit">Change password</button></div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ Users (admin) ============ -->
+        <section data-view="users" hidden>
+          <div class="dash__top">
+            <div>
+              <h1>Users</h1>
+              <p>Approve new sign-ups, give permissions, block or remove accounts.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="toolbar">
+              <div class="tabs" id="user-tabs" style="margin: 0">
+                <button data-status="pending" class="is-active">Pending</button>
+                <button data-status="active">Active</button>
+                <button data-status="blocked">Blocked</button>
+                <button data-status="unverified">Email not verified</button>
+                <button data-status="all">All</button>
+              </div>
+              <input class="input" type="search" id="user-search" placeholder="Search name, username, email…" />
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>User</th><th>Phone</th><th>Role</th><th>Status</th><th>Permissions</th><th>Joined</th><th></th></tr>
+                </thead>
+                <tbody id="users-body"></tbody>
+              </table>
+            </div>
+            <div class="pager" id="users-pager"></div>
+          </div>
+        </section>
+
+
+        <!-- ============ Blogs ============ -->
+        <section data-view="blogs" hidden>
+          <div class="dash__top">
+            <div>
+              <h1>Blogs</h1>
+              <p id="blogs-sub">Write, edit and publish articles for the Vedvan journal.</p>
+            </div>
+            <div class="dash__actions">
+              <a class="btn btn--ghost btn--sm" href="../../blogs.html" target="_blank" rel="noopener">View journal ↗</a>
+              <a class="btn btn--primary" href="blog-editor.html" id="blog-new" hidden>+ New blog</a>
+            </div>
+          </div>
+          <div class="card">
+            <div class="toolbar">
+              <div class="tabs" id="blog-tabs" style="margin: 0">
+                <button data-status="" class="is-active">All</button>
+                <button data-status="published">Published</button>
+                <button data-status="draft">Drafts</button>
+                <button data-status="archived">Archived</button>
+              </div>
+              <input class="input" type="search" id="blog-search" placeholder="Search by title…" />
+            </div>
+            <div class="blog-grid" id="blogs-list"></div>
+            <div class="pager" id="blogs-pager"></div>
+          </div>
+        </section>
+
+        <!-- ============ Blog activity (admin) ============ -->
+        <section data-view="blog-activity" hidden>
+          <div class="dash__top">
+            <div>
+              <h1>Blog activity</h1>
+              <p>Every blog created, published, unpublished, archived, edited or deleted, and who did it.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="toolbar">
+              <div class="enq-filters">
+                <select class="input" id="act-action" aria-label="Action">
+                  <option value="">All activity</option>
+                  <option value="created">Created</option>
+                  <option value="published">Published</option>
+                  <option value="unpublished">Unpublished</option>
+                  <option value="archived">Archived</option>
+                  <option value="moved_to_draft">Moved to drafts</option>
+                  <option value="updated">Updated</option>
+                  <option value="deleted">Deleted</option>
+                </select>
+                <input class="input" type="search" id="act-search" placeholder="Search blog title or URL…" />
+              </div>
+            </div>
+            <ol class="act-list" id="act-list"></ol>
+            <div class="pager" id="act-pager"></div>
+          </div>
+        </section>
+
+        <!-- ============ Enquiries (enquiries.view) ============ -->
+        <section data-view="enquiries" hidden>
+          <div class="dash__top">
+            <div>
+              <h1>Enquiries</h1>
+              <p>Site visit, presentation and brochure requests from the website.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="toolbar">
+              <div class="tabs" id="enq-tabs" style="margin: 0">
+                <button data-status="" class="is-active">All <span class="tab-count" data-count="all"></span></button>
+                <button data-status="NEW_ENQUIRY">New <span class="tab-count" data-count="NEW_ENQUIRY"></span></button>
+                <button data-status="PENDING">Pending <span class="tab-count" data-count="PENDING"></span></button>
+                <button data-status="RECEIVED">Received <span class="tab-count" data-count="RECEIVED"></span></button>
+              </div>
+              <div class="enq-filters">
+                <select class="input" id="enq-type" aria-label="Request type">
+                  <option value="">All requests</option>
+                  <option value="SITE_VISIT">Site visit</option>
+                  <option value="PRIVATE_PRESENTATION">Private presentation</option>
+                  <option value="BROCHURE">Brochure</option>
+                </select>
+                <select class="input" id="enq-sort" aria-label="Sort">
+                  <option value="newest">Newest first</option>
+                  <option value="oldest">Oldest first</option>
+                </select>
+                <input class="input" type="search" id="enq-search" placeholder="Search name, email, phone…" />
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="enq-table">
+                <thead>
+                  <tr><th>Visitor</th><th>Request</th><th>Preferred date</th><th>Received</th><th>Status</th><th></th></tr>
+                </thead>
+                <tbody id="enq-body"></tbody>
+              </table>
+            </div>
+            <div class="pager" id="enq-pager"></div>
+          </div>
+        </section>
+
+        <!-- ============ Blog analytics ============ -->
+        <section data-view="blog-analytics" hidden>
+          <div class="dash__top">
+            <div>
+              <h1>Blog analytics</h1>
+              <p>How often your articles are read. Counted each time a published blog is opened.</p>
+            </div>
+          </div>
+          <div class="filters" id="ba-filters">
+            <div class="tabs" id="ba-range" style="margin: 0">
+              <button data-days="7">7 days</button>
+              <button data-days="30" class="is-active">30 days</button>
+              <button data-days="90">90 days</button>
+              <button data-days="365">12 months</button>
+            </div>
+            <select class="input" id="ba-blog" aria-label="Blog">
+              <option value="">All blogs</option>
+            </select>
+          </div>
+          <div id="ba-body">
+            <div class="grid-stats">
+              <div class="stat"><span>Views</span><strong id="ba-views">–</strong><small id="ba-range-label"></small></div>
+              <div class="stat"><span>Unique views</span><strong id="ba-unique">–</strong><small>First visit per reader, per blog</small></div>
+              <div class="stat"><span>Readers</span><strong id="ba-visitors">–</strong><small>Distinct browser sessions</small></div>
+              <div class="stat"><span>All-time views</span><strong id="ba-alltime">–</strong><small id="ba-blogcount"></small></div>
+            </div>
+            <div class="card">
+              <div class="card__head">
+                <div>
+                  <h2>Views per day</h2>
+                  <p>Hover or tap the chart to see each day.</p>
+                </div>
+                <div class="legend" aria-hidden="true">
+                  <span><i class="legend__line"></i>Views</span>
+                  <span><i class="legend__line legend__line--dash"></i>Unique views</span>
+                </div>
+              </div>
+              <div class="chart" id="ba-chart"></div>
+              <details class="chart-table">
+                <summary>Show as table</summary>
+                <div class="table-wrap"><table><thead><tr><th>Date</th><th>Views</th><th>Unique views</th></tr></thead><tbody id="ba-table"></tbody></table></div>
+              </details>
+            </div>
+            <div class="two-col two-col--even">
+              <div class="card">
+                <div class="card__head"><div><h2>Most read</h2><p>Top blogs in this period.</p></div></div>
+                <ol class="top-list" id="ba-top"></ol>
+              </div>
+              <div class="card">
+                <div class="card__head"><div><h2>Devices</h2><p>Readers by device type.</p></div></div>
+                <ul class="bar-list" id="ba-devices"></ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ Permissions (admin) ============ -->
+        <section data-view="permissions" hidden>
+          <div class="dash__top">
+            <div>
+              <h1>Permissions</h1>
+              <p>Admins have every feature. New and newly approved editors have none until you assign them here.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card__head">
+              <div><h2>Employees</h2><p id="emp-count"></p></div>
+              <input class="input" type="search" id="emp-search" placeholder="Search name, username, email…" />
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Employee</th><th>Features</th><th></th></tr>
+                </thead>
+                <tbody id="emp-body"></tbody>
+              </table>
+            </div>
+            <div class="pager" id="emp-pager"></div>
+          </div>
+          <div class="card" style="margin-top: 24px">
+            <div class="card__head"><div><h2>Features</h2><p id="perm-count"></p></div></div>
+            <div class="perm-list" id="perm-list"></div>
+          </div>
+        </section>
+
+        <!-- ============ Notifications (admin) ============ -->
+        <section data-view="notifications" hidden>
+          <div class="dash__top">
+            <div>
+              <h1>Notifications</h1>
+              <p>When users change their name, username, email or phone, or a new user signs up.</p>
+            </div>
+            <button class="btn btn--ghost btn--sm" id="read-all">Mark all as read</button>
+          </div>
+          <div class="card">
+            <div class="tabs" id="note-tabs">
+              <button data-unread="true" class="is-active">Unread</button>
+              <button data-unread="false">All</button>
+            </div>
+            <ul class="notes" id="notes-list"></ul>
+            <div class="pager" id="notes-pager"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Permissions for one user -->
+    <dialog id="perm-dialog">
+      <form method="dialog" id="perm-dialog-form">
+        <div class="dialog__body">
+          <h3 id="perm-dialog-title">Assign features</h3>
+          <p>Tick a feature to give full access, or choose individual actions. Only these features will show in their dashboard.</p>
+          <div id="perm-dialog-list"></div>
+        </div>
+        <div class="dialog__foot">
+          <button class="btn btn--ghost" value="cancel">Cancel</button>
+          <button class="btn btn--primary" value="save" id="perm-dialog-save">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Enquiry details -->
+    <dialog id="enq-dialog" class="enq-dialog">
+      <form method="dialog" id="enq-form">
+        <div class="dialog__body">
+          <div class="enq-dialog__head">
+            <div>
+              <h3 id="enq-d-name">Enquiry</h3>
+              <p id="enq-d-sub"></p>
+            </div>
+            <span id="enq-d-badge"></span>
+          </div>
+          <dl class="enq-details" id="enq-d-list"></dl>
+          <div class="field">
+            <label for="enq-d-status">Status</label>
+            <select id="enq-d-status">
+              <option value="NEW_ENQUIRY">New</option>
+              <option value="PENDING">Pending</option>
+              <option value="RECEIVED">Received</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="enq-d-notes">Team notes <span class="hint">(only visible in the dashboard)</span></label>
+            <textarea id="enq-d-notes" rows="3" maxlength="2000" placeholder="e.g. Called on 9 Dec, visit confirmed for Saturday 11 am"></textarea>
+          </div>
+          <p class="enq-dialog__meta" id="enq-d-meta"></p>
+        </div>
+        <div class="dialog__foot">
+          <button class="btn btn--ghost btn--danger-ghost enq-dialog__delete" type="button" id="enq-d-delete">Delete</button>
+          <button class="btn btn--ghost" value="cancel" formnovalidate>Close</button>
+          <button class="btn btn--primary" type="submit" value="save" id="enq-d-save">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Confirmation -->
+    <dialog id="confirm-dialog">
+      <form method="dialog">
+        <div class="dialog__body">
+          <h3 id="confirm-title">Are you sure?</h3>
+          <p id="confirm-text"></p>
+        </div>
+        <div class="dialog__foot">
+          <button class="btn btn--ghost" value="cancel">Cancel</button>
+          <button class="btn btn--danger" value="ok" id="confirm-ok">Confirm</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status"></div>
+    <div class="chart-tip" id="chart-tip" role="tooltip" hidden></div>
+  </body>
+</html>

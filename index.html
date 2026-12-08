@@ -51,6 +51,8 @@
       })(document.documentElement);
     </script>
 
+    <script src="js/env.js" defer></script>
+    <script src="js/enquiry.js" defer></script>
     <script src="js/home.nav.js" defer></script>
     <script src="js/vendor/gsap.min.js" defer></script>
     <script src="js/vendor/ScrollTrigger.min.js" defer></script>
@@ -144,8 +146,6 @@
                 >RESIDENCES</a
               >
             </li>
-         
-          
           </ul>
           <a
             href="#private-visit"
@@ -1477,6 +1477,7 @@
                   name="name"
                   type="text"
                   autocomplete="name"
+                  maxlength="60"
                   placeholder="Enter Your Full Name"
                   class="h-[52px] w-full rounded-lg border border-white/20 bg-white px-4 text-sm text-ink placeholder:text-ink focus:outline-2 focus:outline-offset-2 focus:outline-gold"
                 />
@@ -1491,7 +1492,9 @@
                   id="visit-phone"
                   name="phone"
                   type="tel"
+                  inputmode="tel"
                   autocomplete="tel"
+                  maxlength="16"
                   placeholder="Enter Your Phone Number"
                   class="h-[52px] w-full rounded-lg border border-white/20 bg-white px-4 text-sm text-ink placeholder:text-ink focus:outline-2 focus:outline-offset-2 focus:outline-gold"
                 />
@@ -1507,6 +1510,7 @@
                   name="email"
                   type="email"
                   autocomplete="email"
+                  maxlength="254"
                   placeholder="Enter Your Email"
                   class="h-[52px] w-full rounded-lg border border-white/20 bg-white px-4 text-sm text-ink placeholder:text-ink focus:outline-2 focus:outline-offset-2 focus:outline-gold"
                 />
@@ -1533,8 +1537,11 @@
             </div>
           </div>
 
+          <p class="visit-status" id="visit-status" role="status" hidden></p>
+
           <button
             type="submit"
+            id="visit-submit"
             class="js-cta w-full cursor-pointer bg-white px-7 py-[14.5px] text-base font-semibold leading-[normal] text-black transition-colors duration-300 ease-out hover:bg-forest hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
           >
             <span class="js-visit-submit-label visit-submit-label">SITE VISIT</span>

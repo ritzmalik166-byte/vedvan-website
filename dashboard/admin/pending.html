@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Waiting for approval | Vedvan</title>
+    <link rel="icon" href="../../assets/home/logos/vedvan_icon.png" />
+    <link rel="stylesheet" href="../../css/account.css" />
+    <script src="../../js/env.js" defer></script>
+    <script src="../../js/account/api.js" defer></script>
+    <script src="../../js/account/pending.js" defer></script>
+  </head>
+  <body>
+    <div class="loader" id="loader">Loading…</div>
+
+    <main class="pending" id="page" hidden>
+      <div class="pending__card">
+        <div class="pending__icon" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" />
+          </svg>
+        </div>
+        <p class="eyebrow">Step 3 of 3 · Admin approval</p>
+        <h1 class="title">Waiting for approval</h1>
+        <p class="lead" style="margin-bottom: 0">
+          Thanks, <strong id="name"></strong>. Your email is verified. An admin needs to approve your account before you can use the dashboard.
+          We'll email <strong id="email"></strong> when it's done.
+        </p>
+
+        <ul class="pending__checklist">
+          <li class="is-done"><span class="dot">✓</span> Account created</li>
+          <li class="is-done"><span class="dot">✓</span> Email verified</li>
+          <li class="is-current"><span class="dot">…</span> Admin approval <span class="badge badge--pending" style="margin-left: auto">Pending</span></li>
+        </ul>
+
+        <div class="alert" id="alert" role="status" hidden></div>
+
+        <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px">
+          <button class="btn btn--primary" id="check">Check again</button>
+          <button class="btn btn--ghost" id="logout">Log out</button>
+        </div>
+        <p class="alt-link" style="font-size: 13px">This page checks automatically every 30 seconds.</p>
+      </div>
+    </main>
+  </body>
+</html>

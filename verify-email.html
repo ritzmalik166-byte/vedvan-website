@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-root="">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Verify email | Vedvan</title>
+    <link rel="icon" href="assets/home/logos/vedvan_icon.png" />
+    <link rel="stylesheet" href="css/account.css" />
+    <script src="js/env.js" defer></script>
+    <script src="js/account/api.js" defer></script>
+    <script src="js/account/auth.js" defer></script>
+  </head>
+  <body data-page="verify">
+    <main class="auth">
+      <aside class="auth__visual" style="background-image: url('assets/images/earth-mountains.jpg')">
+        <img src="assets/logos/new-yellow-logo.png" alt="Vedvan" />
+        <div>
+          <p class="auth__quote">Almost there.</p>
+          <p class="auth__sub">Confirm your email so we know it's really you.</p>
+        </div>
+      </aside>
+
+      <section class="auth__panel">
+        <div class="auth__card">
+          <img class="auth__logo" src="assets/logos/new-green-logo.png" alt="Vedvan" />
+          <div class="steps" aria-hidden="true"><span class="is-done"></span><span class="is-done"></span><span></span></div>
+          <p class="eyebrow">Step 2 of 3 · Verify email</p>
+          <h1 class="title">Check your inbox</h1>
+          <p class="lead">We sent a 6-digit code to <strong id="email-label">your email</strong>. It expires in 10 minutes.</p>
+
+          <div class="alert" id="alert" role="alert" hidden></div>
+
+          <form class="form" id="verify-form" novalidate>
+            <div class="field" id="email-field" hidden>
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" />
+            </div>
+            <div class="field">
+              <label for="otp">Verification code</label>
+              <input class="otp-input" id="otp" name="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="\d{6}" required />
+            </div>
+            <button class="btn btn--primary btn--block" type="submit">Verify email</button>
+          </form>
+
+          <p class="alt-link">
+            Didn't get it? <button type="button" class="btn btn--link" id="resend">Resend code</button>
+            <span id="resend-timer"></span>
+          </p>
+          <p class="alt-link"><a href="signup.html">Use a different email</a></p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
