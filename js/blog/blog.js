@@ -77,7 +77,7 @@
     $("a-title").textContent = "This article isn’t here";
     $("a-meta").innerHTML = '<p style="color:var(--gold-soft);margin:0">' + esc(message || "It may have been moved or unpublished.") + "</p>";
     $("a-cover").hidden = true;
-    $("a-content").innerHTML = '<p style="text-align:center"><a class="btn" href="blogs.html">Browse all blogs</a></p>';
+    $("a-content").innerHTML = '<p style="text-align:center"><a class="btn bubble-btn bubble-btn--cta" href="blogs.html">Browse all blogs</a></p>';
   }
 
   function showPageNotFound() {

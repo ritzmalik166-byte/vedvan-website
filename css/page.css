@@ -232,36 +232,28 @@
   object-position: center;
 }
 
-/* ---------- Primary button: the homepage bubble hover (css/home.style.css) in the Figma gold ---------- */
+/* ---------- Primary button: the homepage bubble hover in the header "PRIVATE VISIT" colours
+   (colours + hover come from .bubble-btn--cta in css/home.style.css) ---------- */
 
 .page-btn.bubble-btn {
-  --bubble-fill: #c9a86a;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
   height: 48px;
   padding: 0 27px;
-  border: 1px solid #c9a86a;
   font-family: "Roboto", system-ui, sans-serif;
   font-size: 12px;
   font-weight: 600;
   line-height: 16px;
   text-transform: uppercase;
-  color: #081712;
   cursor: pointer;
-  transition: color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.page-btn.bubble-btn:hover,
-.page-btn.bubble-btn:focus-visible {
-  color: #fff;
-}
-
-/* On a light section the drained button shows the forest green instead of the section behind it */
-.page-btn--on-light.bubble-btn:hover,
-.page-btn--on-light.bubble-btn:focus-visible {
-  background-color: #02391a;
+/* About + contact: no visible border while hovered (transparent keeps the size, so nothing shifts) */
+.page-btn.bubble-btn.bubble-btn--cta:hover:not(:disabled),
+.page-btn.bubble-btn.bubble-btn--cta:focus-visible {
+  border-color: transparent;
 }
 
 .page-btn.bubble-btn:focus-visible {
@@ -271,7 +263,9 @@
 
 /* ---------- Header: the current page's link ---------- */
 
-#site-header a[aria-current="page"] {
+/* Not the PRIVATE VISIT buttons: on contact.html they carry aria-current too, and yellow text on
+   their yellow fill made the label invisible */
+#site-header a[aria-current="page"]:not(.js-header-cta):not(.bg-gold) {
   color: #ffc94e;
   text-decoration: underline;
   text-underline-offset: 3px;

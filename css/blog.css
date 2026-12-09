@@ -507,18 +507,11 @@ select {
   align-items: center;
   gap: 8px;
   padding: 12px 24px;
-  border: 1px solid var(--forest);
   border-radius: 999px;
-  background: var(--forest);
-  color: var(--cream);
   text-decoration: none;
   cursor: pointer;
   font-size: 14px;
-  transition: background 0.2s, color 0.2s;
-}
-.btn:hover {
-  background: transparent;
-  color: var(--forest);
+  /* colours + bubble hover: .bubble-btn--cta in css/home.style.css */
 }
 .btn--ghost {
   background: transparent;
@@ -1322,20 +1315,13 @@ select {
 .enq-submit {
   height: 50px;
   margin-top: 4px;
-  border: 1px solid var(--gold);
   border-radius: 999px;
-  background: var(--gold);
-  color: var(--night);
   font-weight: 600;
   font-size: 14px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: background 0.25s, color 0.25s;
-}
-.enq-submit:hover:not(:disabled) {
-  background: transparent;
-  color: var(--gold-soft);
+  /* colours + bubble hover: .bubble-btn--cta in css/home.style.css */
 }
 .enq-submit:disabled {
   opacity: 0.6;

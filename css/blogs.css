@@ -138,17 +138,11 @@ h3 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 0;
-  background: var(--gold);
-  color: var(--white);
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 0.3s, color 0.3s, transform 0.3s var(--ease);
-}
-.btn-gold:hover {
-  background: #b8955a;
+  /* colours + bubble hover: .bubble-btn--cta in css/home.style.css */
 }
 .btn-gold--nav {
   padding: 10.5px 28px;
@@ -156,7 +150,6 @@ h3 {
   line-height: normal;
 }
 .btn-gold--dark {
-  color: var(--night);
   font-size: 12px;
   line-height: 16px;
   text-transform: uppercase;

@@ -89,7 +89,7 @@
   font-size: 18px;
   font-weight: 500;
   line-height: 28px;
-  color: #a23e35;
+  color: #000;
 }
 
 /* Vedvan mark: lotus watermark (mask tinted 7% gold), gold lotus, butterfly. --k scales the 154 × 117 desktop mark. */
@@ -125,7 +125,7 @@
   top: calc(17.94 * var(--k));
   width: calc(106 * var(--k));
   height: calc(82 * var(--k));
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .about-mark__butterfly {
@@ -135,6 +135,8 @@
   width: calc(73 * var(--k));
   height: calc(73 * var(--k));
   object-fit: cover;
+  /* The artwork faces left; mirrored to face right, as on the homepage */
+  transform: scaleX(-1);
 }
 
 /* ---------- Section 3: our leadership ---------- */

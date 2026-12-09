@@ -300,6 +300,32 @@ label:has(> input[name="request_type"]:checked) {
     background-color 0s;
 }
 
+/* Page CTA variant (about, contact, blog, blogs): the header "PRIVATE VISIT" colours and hover —
+   yellow fill, forest text, gold border; on hover the fill drains to forest green, text turns
+   white and the border turns yellow. The base only turns green while hovered so no green
+   hairline shows at rest. */
+.bubble-btn.bubble-btn--cta {
+  --bubble-fill: #ffc94e;
+  border: 1px solid #b6a96e;
+  background: #ffc94e;
+  color: #02391a;
+  transition:
+    color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 0s linear 0.7s;
+}
+
+.bubble-btn.bubble-btn--cta:hover:not(:disabled),
+.bubble-btn.bubble-btn--cta:focus-visible {
+  background: #02391a;
+  color: #fff;
+  border-color: #ffc94e;
+  transition:
+    color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 0s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .bubble-btn::before {
     transition-duration: 0.01s;

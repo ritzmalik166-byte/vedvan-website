@@ -57,7 +57,7 @@
       '<span class="byline__name">' + B.esc(name) + "</span>" +
       (b.publishedAt ? '<span class="byline__dot" aria-hidden="true">·</span><time datetime="' + B.esc(b.publishedAt) + '">' + B.esc(longDate(b.publishedAt)) + "</time>" : "") +
       "</div>" +
-      '<a class="btn-gold btn-gold--dark featured__btn" href="' + url + '">Read the story</a>' +
+      '<a class="btn-gold bubble-btn bubble-btn--cta btn-gold--dark featured__btn" href="' + url + '">Read the story</a>' +
       "</div>";
   }
 
@@ -125,7 +125,7 @@
     } catch (err) {
       if (err.name === "AbortError") return;
       grid.innerHTML =
-        '<div class="state"><h3>We couldn’t load the stories</h3><p>' + B.esc(err.message) + '</p><button class="btn-gold btn-gold--dark" type="button" id="retry">Try again</button></div>';
+        '<div class="state"><h3>We couldn’t load the stories</h3><p>' + B.esc(err.message) + '</p><button class="btn-gold bubble-btn bubble-btn--cta btn-gold--dark" type="button" id="retry">Try again</button></div>';
       $("retry").addEventListener("click", function () {
         loadGrid();
       });
@@ -140,7 +140,7 @@
     var grid = $("posts");
     if (!res.blogs.length) {
       grid.innerHTML = state.category
-        ? '<div class="state"><h3>No ' + B.esc(state.category) + ' stories yet</h3><p>New stories in this category will appear here soon.</p><button class="btn-gold btn-gold--dark" type="button" id="show-all">Show all stories</button></div>'
+        ? '<div class="state"><h3>No ' + B.esc(state.category) + ' stories yet</h3><p>New stories in this category will appear here soon.</p><button class="btn-gold bubble-btn bubble-btn--cta btn-gold--dark" type="button" id="show-all">Show all stories</button></div>'
         : '<div class="state"><h3>More stories are on their way</h3><p>New articles will appear here soon.</p></div>';
       var all = $("show-all");
       if (all) all.addEventListener("click", function () {
