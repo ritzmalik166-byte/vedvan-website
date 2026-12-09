@@ -200,6 +200,26 @@
     loadGrid(true);
   });
 
+  /* ---------- keep GSAP ScrollTrigger in step with the page height ----------
+     The skeleton grid is tall; once the real stories (or an empty / error state) replace it the page
+     usually gets shorter. ScrollTrigger measured the footer's reveal point against the tall page, so
+     that point could end up below the bottom of the page and the footer stayed invisible.
+     Re-measure (debounced) whenever the page height changes. */
+  (function watchPageHeight() {
+    if (typeof ResizeObserver !== "function") return;
+    var timer = null;
+    var lastH = 0;
+    new ResizeObserver(function () {
+      var h = document.documentElement.scrollHeight;
+      if (h === lastH) return;
+      lastH = h;
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+      }, 150);
+    }).observe(document.body);
+  })();
+
   /* ---------- start: featured first (so the grid can leave it out), then the grid ---------- */
   (async function start() {
     syncChips();

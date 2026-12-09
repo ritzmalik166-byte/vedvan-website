@@ -9,7 +9,7 @@
     return window.VedvanDash;
   };
 
-  var blogState = { status: "", search: "", page: 1 };
+  var blogState = { status: "", category: "", search: "", page: 1 };
   var baState = { days: 30, blog: "" };
   var bound = false;
   var lastAnalytics = null;
@@ -141,7 +141,7 @@
       '<div class="blog-item__cover">' + (b.imageSrc ? '<img src="' + esc(b.imageSrc) + '" alt="" loading="lazy" />' : "") +
       '<span class="badge badge--' + esc(b.status) + '">' + esc(STATUS[b.status] || b.status) + "</span></div>" +
       '<div class="blog-item__body"><h3>' + esc(b.title) + "</h3>" +
-      '<p class="blog-item__meta">' + date + " · " + author + "</p>" +
+      '<p class="blog-item__meta">' + (b.category ? esc(b.category) + " · " : "") + date + " · " + author + "</p>" +
       '<p class="blog-item__stats"><span>' + nf.format((b.stats && b.stats.totalViews) || 0) + ((b.stats && b.stats.totalViews) === 1 ? " view" : " views") + "</span><span>" + (b.readingTime || 1) + " min read</span></p>" +
       '<div class="row-actions">' + actions.join("") + "</div></div></article>"
     );
@@ -155,6 +155,7 @@
     });
     var q = new URLSearchParams({ page: blogState.page, limit: 12 });
     if (blogState.status) q.set("status", blogState.status);
+    if (blogState.category) q.set("category", blogState.category);
     if (blogState.search) q.set("search", blogState.search);
     var list = $("blogs-list");
     list.classList.add("is-loading");
@@ -471,6 +472,11 @@
       var b = e.target.closest("[data-status]");
       if (!b) return;
       blogState.status = b.getAttribute("data-status");
+      blogState.page = 1;
+      loadBlogs();
+    });
+    $("blog-category").addEventListener("change", function () {
+      blogState.category = this.value;
       blogState.page = 1;
       loadBlogs();
     });

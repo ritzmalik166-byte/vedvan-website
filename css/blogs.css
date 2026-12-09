@@ -144,6 +144,11 @@ h3 {
   cursor: pointer;
   /* colours + bubble hover: .bubble-btn--cta in css/home.style.css */
 }
+/* No visible border while hovered (transparent keeps the size, so nothing shifts) */
+.btn-gold.bubble-btn.bubble-btn--cta:hover:not(:disabled),
+.btn-gold.bubble-btn.bubble-btn--cta:focus-visible {
+  border-color: transparent;
+}
 .btn-gold--nav {
   padding: 10.5px 28px;
   font-size: 16px;
