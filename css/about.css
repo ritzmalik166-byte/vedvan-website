@@ -1,0 +1,575 @@
+/*
+ * About Us page (about.html), from the Figma frames "About Us — Desktop 1440" and "About Us — Mobile 390".
+ * Shared units (--s, --m), type, hero, section intro, framed image and button are in css/page.css.
+ */
+
+/* ---------- Section 2: introduction ---------- */
+
+.about-intro {
+  position: relative;
+  overflow: hidden;
+  background-color: #fff;
+  padding-block: calc(84 * var(--m)) calc(64 * var(--m));
+}
+
+.about-intro__grid {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: calc(68 * var(--m));
+}
+
+/* Mobile-only watermark: the lotus mask tinted 4% gold, bleeding off the right edge */
+.about-intro__watermark {
+  position: absolute;
+  left: calc(36 * var(--m));
+  top: calc(296 * var(--m));
+  width: calc(562 * var(--m));
+  height: calc(472 * var(--m));
+  -webkit-mask: url("../assets/about/lotus-mask.png") 0 0 / 100% 100% no-repeat;
+  mask: url("../assets/about/lotus-mask.png") 0 0 / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.about-intro__watermark::before {
+  content: "";
+  position: absolute;
+  left: calc(4 * var(--m));
+  top: calc(-26 * var(--m));
+  width: calc(552 * var(--m));
+  height: calc(472 * var(--m));
+  background-color: rgba(201, 168, 106, 0.04);
+}
+
+.about-intro__media {
+  width: calc(310 * var(--m));
+}
+
+.about-intro__media .page-framed__outline {
+  left: calc(190 * var(--m));
+  top: calc(-20 * var(--m));
+  width: calc(152 * var(--m));
+  height: calc(420 * var(--m));
+}
+
+.about-intro__media .page-framed__photo {
+  height: calc(380 * var(--m));
+}
+
+.about-intro__text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.about-intro__body p {
+  font-size: 16px;
+  line-height: 25.6px;
+}
+
+.about-intro__body p + p {
+  margin-top: 16px;
+}
+
+.about-quote {
+  display: flex;
+  gap: 20px;
+  padding-block: 4px;
+}
+
+.about-quote::before {
+  content: "";
+  flex: none;
+  width: 2px;
+  background-color: var(--page-gold);
+}
+
+.about-quote p {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 28px;
+  color: #a23e35;
+}
+
+/* Vedvan mark: lotus watermark (mask tinted 7% gold), gold lotus, butterfly. --k scales the 154 × 117 desktop mark. */
+.about-mark {
+  --k: calc(0.7 * var(--m));
+  position: relative;
+  flex: none;
+  width: calc(154 * var(--k));
+  height: calc(117 * var(--k));
+}
+
+.about-mark__wash {
+  position: absolute;
+  left: calc(14.62 * var(--k));
+  top: 0;
+  width: calc(139.18 * var(--k));
+  height: calc(116.945 * var(--k));
+  -webkit-mask: url("../assets/about/lotus-mask.png") 0 0 / 100% 100% no-repeat;
+  mask: url("../assets/about/lotus-mask.png") 0 0 / 100% 100% no-repeat;
+}
+
+.about-mark__wash::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 calc(1 * var(--k));
+  width: calc(137 * var(--k));
+  background-color: rgba(201, 168, 106, 0.07);
+}
+
+.about-mark__lotus {
+  position: absolute;
+  left: calc(31.2 * var(--k));
+  top: calc(17.94 * var(--k));
+  width: calc(106 * var(--k));
+  height: calc(82 * var(--k));
+  object-fit: cover;
+}
+
+.about-mark__butterfly {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(73 * var(--k));
+  height: calc(73 * var(--k));
+  object-fit: cover;
+}
+
+/* ---------- Section 3: our leadership ---------- */
+
+.about-leaders {
+  background-color: #f7f9f6;
+  padding-block: calc(64 * var(--m));
+}
+
+.about-leaders__list {
+  display: flex;
+  flex-direction: column;
+  gap: calc(64 * var(--m));
+  margin-top: calc(48 * var(--m));
+}
+
+.about-leader {
+  display: flex;
+  flex-direction: column;
+  gap: calc(40 * var(--m));
+}
+
+.about-leader__media {
+  width: calc(342 * var(--m));
+  padding-top: calc(20 * var(--m));
+}
+
+.about-leader__media .page-framed__outline {
+  left: calc(190 * var(--m));
+  top: 0;
+  width: calc(152 * var(--m));
+  height: calc(460 * var(--m));
+}
+
+.about-leader__media .page-framed__photo {
+  width: calc(320 * var(--m));
+  height: calc(420 * var(--m));
+}
+
+/* Stat highlights card, overlapping the bottom of the portrait */
+.about-stats {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: calc(20 * var(--m));
+  width: calc(305 * var(--m));
+  margin: calc(-48 * var(--m)) 0 0 calc(16 * var(--m));
+  padding: calc(20 * var(--m));
+  background-color: #fffbf4;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.about-stats__divider {
+  flex: none;
+  width: 1px;
+  background-color: #bdbcb8;
+}
+
+/* Label (dt) comes first in the markup for screen readers; the number shows above it */
+.about-stat {
+  display: flex;
+  flex: 0 0 calc(112 * var(--m));
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.about-stat__value {
+  font-size: 30px;
+  line-height: 37.6px;
+  color: #27342b;
+}
+
+.about-stat__label {
+  font-size: 12px;
+  line-height: 17px;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: #000;
+}
+
+.about-leader__name {
+  margin-top: 12px;
+  font-size: 32px;
+  line-height: 40px;
+  color: var(--page-heading);
+}
+
+.about-leader__role {
+  margin-top: 6px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  color: #2e4f39;
+}
+
+.about-leader__rule {
+  width: 64px;
+  margin-top: 20px;
+}
+
+.about-leader__bio {
+  margin-top: 20px;
+}
+
+.about-leader__bio p {
+  font-size: 16px;
+  line-height: 25.6px;
+}
+
+.about-leader__bio p + p {
+  margin-top: 14px;
+}
+
+/* ---------- Section 4: our commitment ---------- */
+
+.about-commit {
+  position: relative;
+  overflow: hidden;
+  background-color: #081712;
+  padding-block: calc(80 * var(--m));
+  color: #fff;
+  text-align: center;
+}
+
+.about-commit__bg,
+.about-commit__overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.about-commit__bg {
+  object-fit: cover;
+  object-position: center;
+}
+
+.about-commit__overlay {
+  background:
+    linear-gradient(180deg, rgba(13, 31, 21, 0.5) 0%, rgba(26, 46, 26, 0.2) 50%, rgba(13, 31, 21, 0.6) 100%),
+    rgba(5, 15, 13, 0.55);
+}
+
+.about-commit__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.about-commit__title {
+  margin-top: 16px;
+  font-size: 32px;
+  line-height: 40px;
+}
+
+.about-commit__body {
+  margin-top: 20px;
+}
+
+.about-commit__body p {
+  font-size: 16px;
+  line-height: 25.6px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.about-commit__body p + p {
+  margin-top: 14px;
+}
+
+.about-commit__rule {
+  width: 64px;
+  margin-top: 36px;
+}
+
+.about-commit__statement {
+  margin-top: 32px;
+  font-size: 28px;
+  line-height: 38px;
+}
+
+.about-commit .page-btn {
+  margin-top: 36px;
+}
+
+/* ---------- Tablet (768–1023): the mobile layout, centred, with larger type ---------- */
+
+@media (min-width: 768px) {
+  .about-intro__body p,
+  .about-leader__bio p,
+  .about-commit__body p {
+    font-size: 18px;
+    line-height: 28.8px;
+  }
+
+  .about-quote p {
+    font-size: 20px;
+    line-height: 32px;
+  }
+
+  .about-commit__title {
+    font-size: 36px;
+    line-height: 46px;
+  }
+
+  .about-leader__name {
+    font-size: 40px;
+    line-height: 50px;
+  }
+
+  .about-leader__role {
+    font-size: 18px;
+    line-height: 28px;
+  }
+
+  .about-stat__value {
+    font-size: 34px;
+    line-height: 42px;
+  }
+
+  .about-stat__label {
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .about-commit__statement {
+    font-size: 36px;
+    line-height: 48px;
+  }
+}
+
+/* ---------- Desktop (lg and up): the 1440 frame, scaled down in proportion to 1024px ---------- */
+
+@media (min-width: 1024px) {
+  /* Introduction: image 560 × 620 (outline 260 × 700), 120 gap, 560 text column centred on the image */
+  .about-intro {
+    padding-block: calc(128 * var(--s)) calc(127 * var(--s));
+  }
+
+  .about-intro__watermark {
+    display: none;
+  }
+
+  .about-intro__grid {
+    flex-direction: row;
+    align-items: center;
+    gap: calc(120 * var(--s));
+  }
+
+  .about-intro__media {
+    width: calc(560 * var(--s));
+  }
+
+  .about-intro__media .page-framed__outline {
+    left: calc(340 * var(--s));
+    top: calc(-8 * var(--s));
+    width: calc(260 * var(--s));
+    height: calc(700 * var(--s));
+  }
+
+  .about-intro__media .page-framed__photo {
+    height: calc(620 * var(--s));
+  }
+
+  .about-intro__text {
+    flex: 0 0 calc(560 * var(--s));
+    gap: calc(32 * var(--s));
+  }
+
+  .about-mark {
+    --k: var(--s);
+  }
+
+  .about-intro__body p,
+  .about-leader__bio p,
+  .about-commit__body p {
+    font-size: max(15px, calc(18 * var(--s)));
+    line-height: 1.6;
+  }
+
+  .about-intro__body p + p {
+    margin-top: calc(20 * var(--s));
+  }
+
+  .about-quote {
+    gap: calc(24 * var(--s));
+    padding-block: calc(4 * var(--s));
+  }
+
+  .about-quote p {
+    font-size: max(16px, calc(20 * var(--s)));
+    line-height: 1.6;
+  }
+
+  /* Leadership */
+  .about-leaders {
+    background-color: #fcfcfc;
+    padding-block: calc(120 * var(--s));
+  }
+
+  .about-leaders__list {
+    gap: calc(120 * var(--s));
+    margin-top: calc(54 * var(--s));
+  }
+
+  /* Portrait 520 × 640 inside a 300 × 720 outline, stat card 497 wide overlapping its foot; text column 560 */
+  .about-leader {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: calc(120 * var(--s));
+  }
+
+  .about-leader--reverse {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .about-leader__media {
+    width: calc(520 * var(--s));
+    padding-top: calc(40 * var(--s));
+  }
+
+  .about-leader__media .page-framed__outline {
+    left: calc(260 * var(--s));
+    top: 0;
+    width: calc(300 * var(--s));
+    height: calc(720 * var(--s));
+  }
+
+  .about-leader--reverse .about-leader__media .page-framed__outline {
+    left: calc(-40 * var(--s));
+  }
+
+  .about-leader__media .page-framed__photo {
+    width: calc(520 * var(--s));
+    height: calc(640 * var(--s));
+  }
+
+  .about-stats {
+    gap: calc(48 * var(--s));
+    width: calc(497 * var(--s));
+    margin: calc(-64 * var(--s)) 0 0 calc(40 * var(--s));
+    padding: calc(32 * var(--s)) calc(30 * var(--s));
+  }
+
+  .about-leader--reverse .about-stats {
+    margin-left: calc(-17 * var(--s));
+  }
+
+  .about-stat {
+    flex-basis: calc(170 * var(--s));
+  }
+
+  .about-stat__value {
+    font-size: calc(36 * var(--s));
+    line-height: calc(45.14 * var(--s));
+  }
+
+  .about-stat__label {
+    font-size: max(11px, calc(14 * var(--s)));
+    line-height: max(16px, calc(20 * var(--s)));
+    letter-spacing: max(0.9px, calc(1.1 * var(--s)));
+  }
+
+  .about-leader__text {
+    flex: 0 0 calc(560 * var(--s));
+    padding-top: calc(53 * var(--s));
+  }
+
+  .about-leader__name {
+    margin-top: calc(16 * var(--s));
+    font-size: calc(48 * var(--s));
+    line-height: calc(58 * var(--s));
+  }
+
+  .about-leader__role {
+    margin-top: calc(8 * var(--s));
+    font-size: max(15px, calc(18 * var(--s)));
+    line-height: max(24px, calc(28 * var(--s)));
+  }
+
+  .about-leader__rule {
+    width: calc(80 * var(--s));
+    margin-top: calc(28 * var(--s));
+  }
+
+  .about-leader__bio {
+    margin-top: calc(28 * var(--s));
+  }
+
+  .about-leader__bio p + p {
+    margin-top: calc(18 * var(--s));
+  }
+
+  /* Commitment: 900 wide content, 145 top / bottom */
+  .about-commit {
+    padding-block: calc(145 * var(--s));
+  }
+
+  .about-commit__content {
+    max-width: calc(900 * var(--s));
+    margin-inline: auto;
+  }
+
+  .about-commit__title {
+    margin-top: calc(20 * var(--s));
+    font-size: calc(36 * var(--s));
+    line-height: calc(46 * var(--s));
+  }
+
+  .about-commit__body {
+    max-width: calc(720 * var(--s));
+    margin-top: calc(24 * var(--s));
+  }
+
+  .about-commit__body p + p {
+    margin-top: calc(16 * var(--s));
+  }
+
+  .about-commit__rule {
+    width: calc(80 * var(--s));
+    margin-top: calc(48 * var(--s));
+  }
+
+  .about-commit__statement {
+    max-width: calc(880 * var(--s));
+    margin-top: calc(40 * var(--s));
+    font-size: calc(44 * var(--s));
+    line-height: calc(58 * var(--s));
+  }
+
+  .about-commit .page-btn {
+    margin-top: calc(48 * var(--s));
+  }
+}

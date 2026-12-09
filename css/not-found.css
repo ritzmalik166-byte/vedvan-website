@@ -1,0 +1,215 @@
+/*
+ * 404 page (404.html). Built on the inner-page system in css/page.css: same hero shading, eyebrow,
+ * Marcellus display type and gold bubble buttons. Header and footer come from the homepage.
+ */
+
+.not-found {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 140px 24px 96px;
+  overflow: hidden;
+  background-color: #0d1f15;
+  color: #fff;
+  text-align: center;
+}
+
+.not-found .page-hero__img {
+  transform: scale(1.04);
+  animation: not-found-drift 24s ease-in-out infinite alternate;
+}
+
+/* A deeper wash than the page hero, so the big numerals and copy sit on a calm, dark field */
+.not-found__veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 55% at 50% 50%, rgba(8, 23, 18, 0.35) 0%, rgba(8, 23, 18, 0.82) 100%),
+    linear-gradient(180deg, rgba(8, 23, 18, 0.55) 0%, rgba(8, 23, 18, 0.25) 45%, rgba(8, 23, 18, 0.9) 100%);
+}
+
+.not-found__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 640px;
+}
+
+/* Outlined gold numerals, filled faintly, with the lotus glyph standing in for the zero */
+.not-found__code {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.06em;
+  margin: 20px 0 0;
+  font-family: "Marcellus", Georgia, serif;
+  font-size: clamp(112px, 28vw, 220px);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: rgba(201, 168, 106, 0.12);
+  -webkit-text-stroke: 1.5px rgba(201, 168, 106, 0.85);
+  user-select: none;
+}
+
+.not-found__zero {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.not-found__glyph {
+  position: absolute;
+  width: 40%;
+  aspect-ratio: 1136 / 910;
+  background-color: #c9a86a;
+  -webkit-mask: url("/assets/images/mask-lotus.png") center / contain no-repeat;
+  mask: url("/assets/images/mask-lotus.png") center / contain no-repeat;
+  opacity: 0.9;
+  animation: not-found-breathe 5s ease-in-out infinite;
+}
+
+.not-found__title {
+  margin: 12px 0 0;
+  font-size: 30px;
+  line-height: 38px;
+  color: #fff;
+}
+
+.not-found__text {
+  max-width: 480px;
+  margin: 16px 0 0;
+  font-size: 15px;
+  line-height: 24px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.not-found__path {
+  display: inline-block;
+  max-width: 100%;
+  margin: 18px 0 0;
+  padding: 6px 14px;
+  border: 1px solid rgba(201, 168, 106, 0.35);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 18px;
+  color: #e3cf9a;
+  background-color: rgba(8, 23, 18, 0.45);
+  overflow-wrap: anywhere;
+}
+
+.not-found__path[hidden] {
+  display: none;
+}
+
+.not-found__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 36px;
+}
+
+/* Filled gold first, outlined second: the gold drains on hover (bubble-btn) */
+.not-found__btn--ghost.bubble-btn {
+  --bubble-fill: transparent;
+  color: #fff;
+  transition:
+    color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.not-found__btn--ghost.bubble-btn::before {
+  background-color: transparent;
+}
+
+.not-found__btn--ghost.bubble-btn:hover,
+.not-found__btn--ghost.bubble-btn:focus-visible {
+  background-color: #c9a86a;
+  color: #081712;
+}
+
+.not-found__btn {
+  min-width: 180px;
+}
+
+.not-found__btn svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.not-found__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 22px;
+  margin: 40px 0 0;
+  padding: 22px 0 0;
+  border-top: 1px solid rgba(201, 168, 106, 0.25);
+  list-style: none;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.not-found__links a {
+  color: rgba(255, 255, 255, 0.7);
+  transition: color 0.3s ease;
+}
+
+.not-found__links a:hover {
+  color: #ffc94e;
+}
+
+.not-found__links a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (min-width: 768px) {
+  .not-found__title {
+    font-size: 44px;
+    line-height: 54px;
+  }
+
+  .not-found__text {
+    font-size: 16px;
+    line-height: 26px;
+  }
+}
+
+@keyframes not-found-drift {
+  from {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.1) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+@keyframes not-found-breathe {
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .not-found .page-hero__img,
+  .not-found__glyph {
+    animation: none;
+  }
+}

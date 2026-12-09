@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About Us | Vedvan</title>
+    <meta
+      name="description"
+      content="Vedvan brings together decades of experience in real estate, urban development and infrastructure, guided by a commitment to people, nature and responsible growth."
+    />
+
+    <link rel="preload" href="assets/fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/roboto-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/images/earth-mountains.jpg" as="image" />
+
+    <!-- Header, footer and motion are shared with the homepage -->
+    <link rel="stylesheet" href="css/tailwind.css" />
+    <link rel="stylesheet" href="css/home.style.css" />
+    <link rel="stylesheet" href="css/page-transition.css" />
+    <link rel="stylesheet" href="css/page.css" />
+    <link rel="stylesheet" href="css/about.css" />
+
+    <!-- Welcome intro once per session; a short reveal after an in-site page transition -->
+    <script>
+      (function (root) {
+        try {
+          var leftAt = Number(sessionStorage.getItem("vedvan:transition"));
+          if (leftAt && Date.now() - leftAt < 10000)
+            root.classList.add("is-transitioning");
+          else if (!sessionStorage.getItem("vedvan:intro"))
+            root.classList.add("is-intro");
+        } catch (e) {
+          root.classList.add("is-intro");
+        }
+      })(document.documentElement);
+    </script>
+
+    <script src="js/home.nav.js" defer></script>
+    <script src="js/vendor/gsap.min.js" defer></script>
+    <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="js/vendor/lenis.min.js" defer></script>
+    <script src="js/home.animation.js" defer></script>
+    <script src="js/page-transition.js" defer></script>
+  </head>
+  <body class="bg-white font-sans text-ink antialiased">
+    <!-- Welcome intro / page transition overlay (see css/page-transition.css) -->
+    <div class="page-transition js-page-transition" aria-hidden="true">
+      <span class="page-transition__panel"></span>
+      <span class="page-transition__panel"></span>
+      <span class="page-transition__panel"></span>
+      <span class="page-transition__panel"></span>
+      <div class="page-transition__brand">
+        <span class="page-transition__glow"></span>
+        <img
+          src="assets/logos/vedvan-latest-logo-yellow.png"
+          alt=""
+          width="800"
+          height="255"
+          fetchpriority="high"
+          class="page-transition__logo"
+        />
+        <span class="page-transition__line"></span>
+      </div>
+    </div>
+
+    <!-- Site header -->
+    <header
+      id="site-header"
+      class="fixed inset-x-0 top-0 z-30 border-b border-[rgba(183,183,183,0.2)]"
+    >
+      <div class="site-container flex items-center justify-between py-[12.5px]">
+        <a
+          href="index.html"
+          class="js-header-logo shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+        >
+          <img
+            src="assets/logos/vedvan-latest-logo-yellow.png"
+            alt="Vedvan — Elemental living"
+            width="191"
+            height="61"
+            class="h-12 w-auto md:h-[61px]"
+          />
+        </a>
+
+        <nav
+          aria-label="Primary"
+          class="js-header-nav hidden items-center gap-6 lg:flex xl:gap-[38px]"
+        >
+          <ul
+            class="flex items-center gap-6 text-base leading-[normal] text-white xl:gap-[38px]"
+          >
+          <li>
+            <a
+              href="about.html" aria-current="page"
+              class="hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              >ABOUT US</a
+            >
+          </li>
+            <li>
+              <a
+                href="index.html#experience"
+                class="hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >EXPERIENCE</a
+              >
+            </li>
+            <li>
+              <a
+                href="index.html#wellness-community"
+                class="hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >WELLNESS</a
+              >
+            </li>
+            <li>
+              <a
+                href="index.html#community"
+                class="hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >RESIDENCES</a
+              >
+            </li>
+            <li>
+              <a
+                href="blogs.html"
+                class="hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >BLOGS</a
+              >
+            </li>
+          </ul>
+          <a
+            href="contact.html"
+            class="js-header-cta bubble-btn cursor-pointer border border-gold px-[27px] py-[9.5px] text-base font-semibold leading-[normal] text-white"
+          >
+            PRIVATE VISIT
+          </a>
+        </nav>
+
+        <button
+          type="button"
+          class="js-nav-toggle flex size-11 cursor-pointer flex-col items-center justify-center gap-[5px] lg:hidden focus-visible:outline-2 focus-visible:outline-white"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Open menu"
+        >
+          <span class="h-0.5 w-6 bg-white"></span>
+          <span class="h-0.5 w-6 bg-white"></span>
+          <span class="h-0.5 w-6 bg-white"></span>
+        </button>
+      </div>
+
+      <div id="mobile-menu" class="bg-[#0c1611]/95 lg:hidden">
+        <div class="mobile-menu-inner">
+          <nav
+            aria-label="Mobile"
+            class="site-container flex flex-col gap-1 pb-6 pt-2"
+          >
+          <a href="about.html" aria-current="page" class="py-3 text-base text-white"
+          >ABOUT US</a
+        >
+            <a href="index.html#experience" class="py-3 text-base text-white"
+              >EXPERIENCE</a
+            >
+            <a href="index.html#wellness-community" class="py-3 text-base text-white"
+              >WELLNESS</a
+            >
+            <a href="index.html#community" class="py-3 text-base text-white"
+              >RESIDENCES</a
+            >
+            <a href="blogs.html" class="py-3 text-base text-white"
+              >BLOGS</a
+            >
+          
+            <a
+              href="contact.html"
+              class="mt-3 bg-gold px-7 py-3 text-center text-base font-semibold text-white"
+              >PRIVATE VISIT</a
+            >
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="page about js-page">
+      <!-- Section 1: page hero -->
+      <section class="page-hero" aria-labelledby="about-title">
+        <img
+          src="assets/images/earth-mountains.jpg"
+          alt=""
+          width="2880"
+          height="1614"
+          fetchpriority="high"
+          class="page-hero__img js-hero-image"
+        />
+        <span class="page-hero__shade" aria-hidden="true"></span>
+        <span class="page-hero__mist" aria-hidden="true"></span>
+        <span class="page-hero__top" aria-hidden="true"></span>
+
+        <div class="page-hero__content">
+          <p class="page-eyebrow page-eyebrow--light page-eyebrow--rules">About Us</p>
+          <h1 class="page-hero__title page-display" id="about-title">A Vision Beyond Real Estate</h1>
+          <ol class="page-crumbs" aria-label="Breadcrumb">
+            <li><a href="index.html">Home</a></li>
+            <li class="page-crumbs__sep" aria-hidden="true">/</li>
+            <li aria-current="page">About Us</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Section 2: introduction -->
+      <section class="about-intro" aria-label="Introduction">
+        <div class="page-wrap">
+          <div class="about-intro__grid">
+            <span class="about-intro__watermark" aria-hidden="true"></span>
+
+            <div class="page-framed about-intro__media js-reveal-block">
+              <span class="page-framed__outline" aria-hidden="true"></span>
+              <div class="page-framed__photo">
+                <img
+                  src="assets/about/intro-biophilic-villa.jpg"
+                  alt="A biophilic Vedvan villa with planted terraces, timber walkways and a lily pond"
+                  width="512"
+                  height="279"
+                  loading="lazy"
+                  class="js-reveal-image"
+                  data-reveal-from="left"
+                />
+              </div>
+            </div>
+
+            <div class="about-intro__text js-reveal-block">
+              <div class="about-mark js-reveal-line" aria-hidden="true">
+                <span class="about-mark__wash"></span>
+                <img src="assets/icons/lotus-gold.png" alt="" width="320" height="250" class="about-mark__lotus" />
+                <img src="assets/images/butterfly.png" alt="" width="165" height="165" class="about-mark__butterfly" />
+              </div>
+              <div class="about-intro__body">
+                <p class="js-reveal-line">
+                  Vedvan brings together decades of experience in real estate, urban development and infrastructure
+                  with a shared belief that the spaces we create should contribute meaningfully to the lives people
+                  lead.
+                </p>
+                <p class="js-reveal-line">
+                  Conceived at the intersection of traditional wisdom and contemporary thinking, Vedvan represents a
+                  considered approach to development — one that places human wellbeing, environmental responsibility
+                  and long-term value at its core.
+                </p>
+              </div>
+              <blockquote class="about-quote js-reveal-line">
+                <p>
+                  The endeavour is not simply to build for the present, but to create a way of living that remains
+                  relevant for generations to come.
+                </p>
+              </blockquote>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: our leadership -->
+      <section class="about-leaders" aria-labelledby="leaders-title">
+        <div class="page-wrap">
+          <div class="page-section-intro js-reveal-block">
+            <p class="page-eyebrow page-eyebrow--rules js-reveal-line">Our Leadership</p>
+            <h2 class="page-display js-reveal-line" id="leaders-title">The Experience Behind the Vision</h2>
+            <p class="page-section-intro__lead js-reveal-line">Distinct expertise. Shared values. A common vision for responsible development.</p>
+          </div>
+
+          <div class="about-leaders__list">
+            <!-- Tejendra Singh Malik: portrait left -->
+            <article class="about-leader" aria-labelledby="leader-tsm">
+              <div class="page-framed about-leader__media js-reveal-block">
+                <span class="page-framed__outline" aria-hidden="true"></span>
+                <div class="page-framed__photo">
+                  <img
+                    src="assets/about/leader-tejendra-singh-malik.jpg"
+                    alt="Portrait of Tejendra Singh Malik"
+                    width="1500"
+                    height="1500"
+                    loading="lazy"
+                    class="js-reveal-image"
+                    data-reveal-from="left"
+                  />
+                </div>
+                <dl class="about-stats js-reveal-line">
+                  <div class="about-stat">
+                    <dt class="about-stat__label">Years in Delhi-NCR real estate</dt>
+                    <dd class="about-stat__value page-display">26+</dd>
+                  </div>
+                  <span class="about-stats__divider" aria-hidden="true"></span>
+                  <div class="about-stat">
+                    <dt class="about-stat__label">Investors guided</dt>
+                    <dd class="about-stat__value page-display">800+</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="about-leader__text js-reveal-block">
+                <p class="page-eyebrow js-reveal-line">Envisioned By</p>
+                <h3 class="about-leader__name page-display js-reveal-line" id="leader-tsm">Tejendra Singh Malik</h3>
+                <p class="about-leader__role js-reveal-line">Managing Director</p>
+                <span class="page-rule about-leader__rule js-reveal-line" aria-hidden="true"></span>
+                <div class="about-leader__bio">
+                  <p class="js-reveal-line">
+                    With over 26 years of experience in the Delhi-NCR real estate landscape, Tejendra Singh Malik
+                    brings a seasoned perspective to development and investment. His professional journey spans
+                    residential communities, plotted developments, industrial and corporate assets, and strategic land
+                    investments.
+                  </p>
+                  <p class="js-reveal-line">
+                    Having witnessed the evolution of Noida and Greater Noida firsthand, he brings a deep understanding
+                    of market behaviour, long-term value and responsible growth.
+                  </p>
+                  <p class="js-reveal-line">
+                    Over the years, he has guided more than 800 investors, including a strong base of HNI and Ultra HNI
+                    clients, building enduring relationships founded on trust and transparency.
+                  </p>
+                  <p class="js-reveal-line">
+                    His customer-centric philosophy and considered approach to development shape the vision behind
+                    Vedvan.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Manoj Singh: portrait right on desktop -->
+            <article class="about-leader about-leader--reverse" aria-labelledby="leader-ms">
+              <div class="page-framed about-leader__media js-reveal-block">
+                <span class="page-framed__outline" aria-hidden="true"></span>
+                <div class="page-framed__photo">
+                  <img
+                    src="assets/about/leader-manoj-singh.png"
+                    alt="Portrait of Manoj Singh"
+                    width="477"
+                    height="477"
+                    loading="lazy"
+                    class="js-reveal-image"
+                    data-reveal-from="right"
+                  />
+                </div>
+                <dl class="about-stats js-reveal-line">
+                  <div class="about-stat">
+                    <dt class="about-stat__label">Years in urban development</dt>
+                    <dd class="about-stat__value page-display">35+</dd>
+                  </div>
+                  <span class="about-stats__divider" aria-hidden="true"></span>
+                  <div class="about-stat">
+                    <dt class="about-stat__label">Cities in master planning</dt>
+                    <dd class="about-stat__value page-display">5</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="about-leader__text js-reveal-block">
+                <p class="page-eyebrow js-reveal-line">Spearheaded By</p>
+                <h3 class="about-leader__name page-display js-reveal-line" id="leader-ms">Manoj Singh</h3>
+                <p class="about-leader__role js-reveal-line">Managing Director</p>
+                <span class="page-rule about-leader__rule js-reveal-line" aria-hidden="true"></span>
+                <div class="about-leader__bio">
+                  <p class="js-reveal-line">
+                    With over 35 years of distinguished service in urban development and public infrastructure across
+                    Uttar Pradesh, Manoj Singh brings extensive institutional insight and expertise to land and city
+                    planning.
+                  </p>
+                  <p class="js-reveal-line">
+                    His experience spans the entire development lifecycle, from land acquisition and engineering to
+                    planning, regulatory coordination and legal oversight.
+                  </p>
+                  <p class="js-reveal-line">
+                    He has contributed to master planning across Meerut, Moradabad, Ghaziabad, Noida and Aligarh, and
+                    has been associated with significant infrastructure initiatives such as RRTS and metro
+                    developments.
+                  </p>
+                  <p class="js-reveal-line">
+                    Grounded in regulatory clarity and structured execution, his approach brings a balanced,
+                    forward-looking perspective to development at Vedvan.
+                  </p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: our commitment -->
+      <section class="about-commit" aria-labelledby="commit-title">
+        <img
+          src="assets/about/commitment-forest-sunbeams.jpg"
+          alt=""
+          width="512"
+          height="279"
+          loading="lazy"
+          class="about-commit__bg"
+        />
+        <span class="about-commit__overlay" aria-hidden="true"></span>
+
+        <div class="page-wrap">
+          <div class="about-commit__content js-reveal-block">
+            <p class="page-eyebrow page-eyebrow--light page-eyebrow--rules js-reveal-line">Our Commitment</p>
+            <h2 class="about-commit__title page-display js-reveal-line" id="commit-title">Built With Tomorrow in Mind</h2>
+            <div class="about-commit__body">
+              <p class="js-reveal-line">
+                We believe the true measure of development lies in the quality of life it enables over time.
+              </p>
+              <p class="js-reveal-line">
+                At Vedvan, every decision is guided by a commitment to people, nature and responsible growth, with a
+                perspective that extends well beyond the present.
+              </p>
+            </div>
+            <span class="page-rule about-commit__rule js-reveal-line" aria-hidden="true"></span>
+            <p class="about-commit__statement page-display js-reveal-line">
+              What we build today should make life better for those who come after us.
+            </p>
+            <a href="index.html" class="page-btn bubble-btn js-reveal-line">Explore Vedvan</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer" class="px-5 pb-12 pt-16 md:px-12">
+      <div class="mx-auto flex max-w-[1280px] flex-col items-center gap-[30px]">
+        <a
+          href="index.html"
+          class="js-footer-logo focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+        >
+          <img
+            src="assets/logos/vedvan-latest-logo-yellow.png"
+            alt="Vedvan — Elemental living"
+            width="266"
+            height="85"
+            loading="lazy"
+            class="h-[85px] w-[266px]"
+          />
+        </a>
+
+        <nav aria-label="Footer" class="pb-10">
+          <ul
+            class="flex flex-wrap justify-center gap-x-10 gap-y-4 text-xs uppercase leading-4 tracking-[1.2px] text-white/70"
+          >
+            <li>
+              <a
+                href="about.html"
+                class="hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >ABOUT US</a
+              >
+            </li>
+            <li>
+              <a
+                href="index.html#experience"
+                class="hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >EXPERIENCE</a
+              >
+            </li>
+            <li>
+              <a
+                href="index.html#wellness-community"
+                class="hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >WELLNESS</a
+              >
+            </li>
+            <li>
+              <a
+                href="index.html#community"
+                class="hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >RESIDENCES</a
+              >
+            </li>
+            <li>
+              <a
+                href="blogs.html"
+                class="hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >BLOGS</a
+              >
+            </li>
+            <li>
+              <a
+                href="contact.html"
+                class="hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >PRIVATE VISIT</a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                onclick="event.preventDefault()"
+                class="hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >CAREERS</a
+              >
+            </li>
+          </ul>
+        </nav>
+
+        <ul class="flex items-center gap-6" aria-label="Social media">
+          <li>
+            <a
+              href="#"
+              aria-label="Instagram"
+              class="flex size-9 items-center justify-center rounded-full border border-white/20 hover:border-white/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              ><img
+                src="assets/icons/instagram.svg"
+                alt=""
+                width="16"
+                height="16"
+                class="size-4"
+            /></a>
+          </li>
+          <li>
+            <a
+              href="#"
+              aria-label="Facebook"
+              class="flex size-9 items-center justify-center rounded-full border border-white/20 hover:border-white/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              ><img
+                src="assets/icons/facebook.svg"
+                alt=""
+                width="16"
+                height="16"
+                class="size-4"
+            /></a>
+          </li>
+          <li>
+            <a
+              href="#"
+              aria-label="YouTube"
+              class="flex size-9 items-center justify-center rounded-full border border-white/20 hover:border-white/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              ><img
+                src="assets/icons/youtube.svg"
+                alt=""
+                width="16"
+                height="16"
+                class="size-4"
+            /></a>
+          </li>
+          <li>
+            <a
+              href="#"
+              aria-label="LinkedIn"
+              class="flex size-9 items-center justify-center rounded-full border border-white/20 hover:border-white/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              ><img
+                src="assets/icons/linkedin.svg"
+                alt=""
+                width="16"
+                height="16"
+                class="size-4"
+            /></a>
+          </li>
+          <li>
+            <a
+              href="#"
+              aria-label="X (Twitter)"
+              class="flex size-9 items-center justify-center rounded-full border border-white/20 hover:border-white/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              ><img
+                src="assets/icons/x.svg"
+                alt=""
+                width="16"
+                height="16"
+                class="size-4"
+            /></a>
+          </li>
+        </ul>
+
+        <div
+          class="flex w-full flex-col items-center gap-4 border-t border-white/10 pt-[33px] text-center text-[11px] leading-[16.5px] tracking-[0.55px] lg:flex-row lg:justify-between lg:text-left"
+        >
+          <p class="font-jakarta text-white/50">
+            © 2026 Vedvan. All Rights Reserved. Digital Media Planned by Ritz
+            Media World.
+          </p>
+          <ul
+            class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-inter"
+          >
+            <li>
+              <span class="text-white/50">Privacy Policy</span>
+            </li>
+            <li class="font-jakarta text-white/50" aria-hidden="true">•</li>
+            <li>
+              <span class="text-white/50">Terms &amp; Conditions</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <!-- TODO: replace href with https://wa.me/91XXXXXXXXXX, add target="_blank" rel="noopener noreferrer", and remove onclick -->
+    <a
+      href="#"
+      onclick="event.preventDefault()"
+      aria-label="Chat with us on WhatsApp"
+      class="whatsapp-float"
+    >
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false">
+        <path
+          fill="currentColor"
+          d="M16.003 3C8.832 3 3 8.83 3 15.997c0 2.293.6 4.533 1.74 6.507L3 29l6.65-1.71a12.96 12.96 0 0 0 6.35 1.66h.003C23.17 28.95 29 23.12 29 15.953 29 8.79 23.173 3 16.003 3Zm0 23.76h-.003a10.77 10.77 0 0 1-5.49-1.503l-.393-.233-3.947 1.014 1.054-3.847-.257-.394a10.73 10.73 0 0 1-1.65-5.8c0-5.95 4.843-10.79 10.79-10.79 5.947 0 10.787 4.84 10.787 10.747 0 5.957-4.84 10.806-10.89 10.806Zm5.917-8.083c-.323-.163-1.917-.946-2.214-1.054-.297-.107-.513-.163-.73.163-.216.324-.837 1.054-1.027 1.27-.19.217-.377.244-.7.08-.324-.162-1.367-.503-2.603-1.606-.963-.857-1.613-1.917-1.8-2.24-.19-.324-.02-.5.142-.66.146-.146.324-.38.487-.57.163-.19.216-.324.324-.54.107-.217.053-.407-.027-.57-.08-.163-.73-1.76-1-2.41-.264-.633-.53-.547-.73-.557l-.62-.01c-.217 0-.57.08-.867.407-.297.323-1.137 1.11-1.137 2.71 0 1.597 1.163 3.14 1.327 3.357.163.217 2.29 3.497 5.547 4.903.776.334 1.38.534 1.85.684.777.247 1.484.21 2.044.127.623-.093 1.917-.783 2.187-1.54.27-.757.27-1.407.19-1.54-.08-.137-.297-.217-.62-.38Z"
+        />
+      </svg>
+    </a>
+  </body>
+</html>

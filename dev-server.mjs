@@ -71,8 +71,10 @@ http
     let file = resolveFile(urlPath);
     if (!file && SLUG_RE.test(urlPath)) file = path.join(ROOT, "blog.html");
     if (!file) {
-      res.writeHead(404, { "Content-Type": "text/html; charset=utf-8" });
-      res.end('<h1>404</h1><p>Not found. <a href="/">Home</a></p>');
+      // Like Vercel: the missing URL stays in the address bar and 404.html is served with a 404 status
+      res.writeHead(404, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
+      if (req.method === "HEAD") return res.end();
+      fs.createReadStream(path.join(ROOT, "404.html")).pipe(res);
       return;
     }
 

@@ -4,10 +4,11 @@
   "description": "Vedvan website — static HTML + Tailwind CSS",
   "scripts": {
     "dev": "npm run env && node dev-server.mjs",
-    "build": "npm run env && npm run vendor && tailwindcss -i ./css/tailwind.input.css -o ./css/tailwind.css --minify",
+    "build": "npm run env && npm run vendor && tailwindcss -i ./css/tailwind.input.css -o ./css/tailwind.css --minify && tailwindcss -i ./css/site-chrome.input.css -o ./css/site-chrome.css --minify",
     "watch": "tailwindcss -i ./css/tailwind.input.css -o ./css/tailwind.css --watch",
     "vendor": "node -e \"const fs=require('fs');fs.mkdirSync('js/vendor',{recursive:true});for(const f of ['gsap/dist/gsap.min.js','gsap/dist/ScrollTrigger.min.js','lenis/dist/lenis.min.js','lenis/dist/lenis.min.js.map'])fs.copyFileSync('node_modules/'+f,'js/vendor/'+f.split('/').pop())\"",
-    "env": "node scripts/env.mjs"
+    "env": "node scripts/env.mjs",
+    "watch:chrome": "tailwindcss -i ./css/site-chrome.input.css -o ./css/site-chrome.css --watch"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.3",

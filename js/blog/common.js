@@ -1,30 +1,6 @@
-/* Shared by blogs.html and blog.html: header behaviour, API calls and card markup. */
+/* Shared by blogs.html and blog.html: API calls and card markup. The header comes from the homepage (js/home.nav.js, js/home.animation.js). */
 (function () {
   var API_BASE = window.VEDVAN_ENV.API_BASE; // from .env via js/env.js
-
-  /* ---------- header: mobile menu + hide on scroll down ---------- */
-  var header = document.getElementById("site-header");
-  var toggle = document.querySelector(".nav-toggle");
-  var menu = document.getElementById("mobile-menu");
-  if (toggle && menu) {
-    toggle.addEventListener("click", function () {
-      var open = toggle.getAttribute("aria-expanded") !== "true";
-      toggle.setAttribute("aria-expanded", String(open));
-      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-      menu.classList.toggle("is-open", open);
-    });
-  }
-  var lastY = window.scrollY;
-  window.addEventListener(
-    "scroll",
-    function () {
-      var y = window.scrollY;
-      var menuOpen = toggle && toggle.getAttribute("aria-expanded") === "true";
-      if (header && !menuOpen) header.classList.toggle("is-hidden", y > lastY && y > 160);
-      lastY = y;
-    },
-    { passive: true }
-  );
 
   /* ---------- visitor id for unique views (no personal data) ---------- */
   function sessionId() {

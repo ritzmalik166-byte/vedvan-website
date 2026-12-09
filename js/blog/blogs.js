@@ -16,14 +16,6 @@
   var featured = null; // the blog shown in "Featured story" (left out of the grid)
   var controller = null;
 
-  /* ---------- header: solid once the page scrolls past the top of the hero ---------- */
-  var header = $("site-header");
-  function solidHeader() {
-    header.classList.toggle("is-solid", window.scrollY > 40);
-  }
-  window.addEventListener("scroll", solidHeader, { passive: true });
-  solidHeader();
-
   /* ---------- formatting ---------- */
   function shortDate(v) {
     return v ? new Date(v).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }) : "";

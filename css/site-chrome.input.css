@@ -1,0 +1,63 @@
+/*
+ * Homepage header, footer and page-transition overlay for pages with their own base styles (blog.html, blogs.html).
+ * Compiled to css/site-chrome.css via `npm run build`.
+ *
+ * Same tokens and utilities as css/tailwind.css, without Tailwind's global reset (it would restyle the articles).
+ * The utilities are unlayered so they beat those pages' element rules (e.g. `a { color: inherit }`); the reset below
+ * is the part of Tailwind's preflight the chrome relies on, at zero specificity, so every utility still wins.
+ */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" source(none);
+@import "./tailwind.theme.css";
+
+@source "../index.html";
+
+:where(#site-header, #site-footer, .whatsapp-float, .page-transition),
+:where(#site-header, #site-footer, .whatsapp-float, .page-transition) :where(*, ::before, ::after) {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+}
+
+:where(#site-header, #site-footer) {
+  line-height: 1.5;
+}
+
+:where(#site-header, #site-footer) :where(ul, ol) {
+  list-style: none;
+}
+
+:where(#site-header, #site-footer, .whatsapp-float, .page-transition) :where(img, svg) {
+  display: block;
+  vertical-align: middle;
+}
+
+:where(#site-header, #site-footer, .page-transition) :where(img) {
+  max-width: 100%;
+  height: auto;
+}
+
+:where(#site-header, #site-footer) :where(a) {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+:where(#site-header, #site-footer) :where(button) {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  background-color: transparent;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+:where(#site-header, #site-footer) :where(h1, h2, h3, h4, h5, h6) {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/* These pages ask for native smooth scrolling; Lenis does the smoothing once it starts */
+html.lenis {
+  scroll-behavior: auto;
+}

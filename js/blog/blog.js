@@ -80,12 +80,23 @@
     $("a-content").innerHTML = '<p style="text-align:center"><a class="btn" href="blogs.html">Browse all blogs</a></p>';
   }
 
+  function showPageNotFound() {
+    try {
+      sessionStorage.setItem("vedvan:404", location.pathname + location.search + location.hash);
+    } catch (e) {
+      /* storage blocked: the 404 page just shows its own URL */
+    }
+    location.replace("/404.html");
+  }
+
   async function load() {
-    if (!slug) return notFound("No article was chosen.");
+    if (!slug) return showPageNotFound();
     var res;
     try {
       res = await B.get("/blogs/" + encodeURIComponent(slug) + (preview ? "?preview=1" : ""), { auth: true });
     } catch (err) {
+      // No article at this URL: show the site's 404 page, keeping the URL (see js/not-found.js)
+      if (err.status === 404 && !preview) return showPageNotFound();
       return notFound(err.status === 404 ? null : err.message);
     }
     render(res.blog);

@@ -1,0 +1,371 @@
+/*
+ * Shared by the inner pages (about.html, contact.html): sizing units, type, page hero, section intro, framed image,
+ * primary button. Page-specific layout lives in css/about.css and css/contact.css.
+ *
+ * Sizing: <main class="page"> is a size container, so its sections can scale the Figma frames exactly.
+ *   --s  (lg and up)  = 1px at 1440px wide, scaled down in proportion to 1024px, so lg–xl keeps the xl layout exactly.
+ *   --m  (below lg)   = 1px at 390px wide, scaled with the screen; capped for tablets, where the mobile layout
+ *                       sits in a centred column.
+ * Small text gets a floor on desktop so it stays readable at 1024px. Header and footer come from the homepage
+ * (css/home.style.css + css/tailwind.css).
+ */
+
+.page {
+  container-type: inline-size;
+  --m: min(calc(100cqi / 390), 1.75px);
+  --s: min(calc(100cqi / 1440), 1px);
+  --page-gold: #c9a86a;
+  --page-gold-line: rgba(201, 168, 106, 0.7);
+  --page-bronze: #996726;
+  --page-heading: #203329;
+  --page-muted: #5e6b60;
+  color: var(--page-muted);
+}
+
+/* Zero specificity, so every component margin wins */
+:where(.page) :where(h1, h2, h3, p, dl, dd, blockquote, figure, ul, ol, fieldset) {
+  margin: 0;
+}
+
+/* Centred column: 342 of 390 on phones (24px gutters), the same column centred on tablets, 1280 of 1440 on desktop */
+.page-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: max(calc(24 * var(--m)), calc((100cqi - 342 * var(--m)) / 2));
+}
+
+/* ---------- Type ---------- */
+
+.page-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font-family: "Roboto", system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--page-bronze);
+}
+
+.page-eyebrow--light {
+  color: var(--page-gold);
+}
+
+.page-eyebrow--rules::before,
+.page-eyebrow--rules::after {
+  content: "";
+  flex: none;
+  width: 24px;
+  height: 1px;
+  background-color: var(--page-gold-line);
+}
+
+/* Leading rule only (a left-aligned eyebrow) */
+.page-eyebrow--lead::before {
+  content: "";
+  flex: none;
+  width: 24px;
+  height: 1px;
+  background-color: var(--page-gold-line);
+}
+
+.page-display {
+  font-family: "Marcellus", Georgia, serif;
+  font-weight: 400;
+}
+
+.page-rule {
+  display: block;
+  height: 1px;
+  background-color: var(--page-gold);
+}
+
+/* ---------- Page hero ---------- */
+
+.page-hero {
+  position: relative;
+  height: 540px;
+  overflow: hidden;
+  background-color: #0d1f15;
+  color: #fff;
+}
+
+.page-hero__img {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.page-hero__shade,
+.page-hero__mist,
+.page-hero__top {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100%;
+  pointer-events: none;
+}
+
+.page-hero__shade {
+  background: linear-gradient(
+    180deg,
+    rgba(13, 31, 21, 0.502) 0%,
+    rgba(26, 46, 26, 0.376) 50%,
+    rgba(13, 31, 21, 0) 100%
+  );
+}
+
+.page-hero__mist {
+  background: radial-gradient(50% 50% at 50% 50%, rgba(61, 107, 74, 0) 0%, rgba(26, 58, 34, 0.188) 100%);
+}
+
+.page-hero__top {
+  height: 222px;
+  background: linear-gradient(180deg, rgba(10, 24, 10, 0.333) 0%, rgba(10, 24, 10, 0) 100%);
+}
+
+.page-hero__content {
+  position: absolute;
+  inset: 227px 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-inline: 24px;
+  text-align: center;
+}
+
+.page-hero__title {
+  max-width: 290px;
+  margin-top: 16px;
+  font-size: 36px;
+  line-height: 44px;
+  color: #fff;
+}
+
+.page-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  line-height: 18px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.page-crumbs a {
+  color: inherit;
+  transition: color 0.3s ease;
+}
+
+.page-crumbs a:hover {
+  color: #ffc94e;
+}
+
+.page-crumbs a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.page-crumbs__sep {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.page-crumbs [aria-current="page"] {
+  font-weight: 500;
+  color: #fff;
+}
+
+/* ---------- Section intro: eyebrow, heading, lead ---------- */
+
+.page-section-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.page-section-intro h2 {
+  margin-top: 16px;
+  font-size: 32px;
+  line-height: 40px;
+  color: var(--page-heading);
+}
+
+.page-section-intro__lead {
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 25.6px;
+}
+
+/* ---------- Image with its offset outline frame (drawn under the photo) ---------- */
+
+.page-framed {
+  position: relative;
+  flex: none;
+}
+
+.page-framed__outline {
+  position: absolute;
+  border: 1px solid #e6e6e6;
+  pointer-events: none;
+}
+
+.page-framed__photo {
+  position: relative;
+  overflow: hidden;
+}
+
+.page-framed__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ---------- Primary button: the homepage bubble hover (css/home.style.css) in the Figma gold ---------- */
+
+.page-btn.bubble-btn {
+  --bubble-fill: #c9a86a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 27px;
+  border: 1px solid #c9a86a;
+  font-family: "Roboto", system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  text-transform: uppercase;
+  color: #081712;
+  cursor: pointer;
+  transition: color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.page-btn.bubble-btn:hover,
+.page-btn.bubble-btn:focus-visible {
+  color: #fff;
+}
+
+/* On a light section the drained button shows the forest green instead of the section behind it */
+.page-btn--on-light.bubble-btn:hover,
+.page-btn--on-light.bubble-btn:focus-visible {
+  background-color: #02391a;
+}
+
+.page-btn.bubble-btn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* ---------- Header: the current page's link ---------- */
+
+#site-header a[aria-current="page"] {
+  color: #ffc94e;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Tablet (768–1023): larger type ---------- */
+
+@media (min-width: 768px) {
+  .page-hero__title {
+    max-width: none;
+    font-size: 48px;
+    line-height: 58px;
+  }
+
+  .page-crumbs {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .page-section-intro h2 {
+    font-size: 36px;
+    line-height: 46px;
+  }
+
+  .page-section-intro__lead {
+    font-size: 18px;
+    line-height: 28.8px;
+  }
+}
+
+/* ---------- Desktop (lg and up): the 1440 frame, scaled down in proportion to 1024px ---------- */
+
+@media (min-width: 1024px) {
+  .page-wrap {
+    padding-inline: calc(80 * var(--s));
+  }
+
+  .page-eyebrow {
+    gap: calc(16 * var(--s));
+    font-size: max(11px, calc(12 * var(--s)));
+    line-height: max(15px, calc(16 * var(--s)));
+    letter-spacing: max(2.5px, calc(3 * var(--s)));
+  }
+
+  .page-eyebrow--rules::before,
+  .page-eyebrow--rules::after,
+  .page-eyebrow--lead::before {
+    width: calc(40 * var(--s));
+  }
+
+  /* Hero: 557px tall; the photo is 640px tall (cropped by the section), like the frames */
+  .page-hero {
+    height: 557px;
+  }
+
+  .page-hero__img {
+    height: 640px;
+  }
+
+  .page-hero__mist {
+    height: 556px;
+  }
+
+  .page-hero__content {
+    top: 244px;
+  }
+
+  .page-hero__title {
+    margin-top: calc(20 * var(--s));
+    font-size: calc(60 * var(--s));
+    line-height: calc(72 * var(--s));
+  }
+
+  .page-crumbs {
+    gap: calc(10 * var(--s));
+    margin-top: calc(28 * var(--s));
+    font-size: max(13px, calc(14 * var(--s)));
+    line-height: max(18px, calc(20 * var(--s)));
+  }
+
+  .page-section-intro {
+    max-width: calc(800 * var(--s));
+  }
+
+  .page-section-intro h2 {
+    margin-top: calc(20 * var(--s));
+    font-size: calc(36 * var(--s));
+    line-height: calc(46 * var(--s));
+  }
+
+  .page-section-intro__lead {
+    max-width: calc(640 * var(--s));
+    margin-top: calc(16 * var(--s));
+    font-size: max(15px, calc(18 * var(--s)));
+    line-height: 1.6;
+  }
+}

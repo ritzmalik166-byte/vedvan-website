@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page Not Found | Vedvan</title>
+    <meta name="description" content="The page you were looking for could not be found." />
+    <meta name="robots" content="noindex" />
+
+    <link rel="preload" href="/assets/fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/roboto-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/images/air-mountain-sky.jpg" as="image" />
+
+    <!-- Header, footer and motion are shared with the homepage -->
+    <link rel="stylesheet" href="/css/tailwind.css" />
+    <link rel="stylesheet" href="/css/home.style.css" />
+    <link rel="stylesheet" href="/css/page-transition.css" />
+    <link rel="stylesheet" href="/css/page.css" />
+    <link rel="stylesheet" href="/css/not-found.css" />
+
+    <!-- Welcome intro once per session; a short reveal after an in-site page transition -->
+    <script>
+      (function (root) {
+        try {
+          var leftAt = Number(sessionStorage.getItem("vedvan:transition"));
+          if (leftAt && Date.now() - leftAt < 10000)
+            root.classList.add("is-transitioning");
+          else if (!sessionStorage.getItem("vedvan:intro"))
+            root.classList.add("is-intro");
+        } catch (e) {
+          root.classList.add("is-intro");
+        }
+      })(document.documentElement);
+    </script>
+    <script src="/js/not-found.js"></script>
+    <script src="/js/home.nav.js" defer></script>
+    <script src="/js/vendor/gsap.min.js" defer></script>
+    <script src="/js/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="/js/vendor/lenis.min.js" defer></script>
+    <script src="/js/home.animation.js" defer></script>
+    <script src="/js/page-transition.js" defer></script>
+  </head>
+  <body class="bg-white font-sans text-ink antialiased">
+    <!-- Welcome intro / page transition overlay (see css/page-transition.css) -->
+    <div class="page-transition js-page-transition" aria-hidden="true">
+      <span class="page-transition__panel"></span>
+      <span class="page-transition__panel"></span>
+      <span class="page-transition__panel"></span>
+      <span class="page-transition__panel"></span>
+      <div class="page-transition__brand">
+        <span class="page-transition__glow"></span>
+        <img
+          src="/assets/logos/vedvan-latest-logo-yellow.png"
+          alt=""
+          width="800"
+          height="255"
+          fetchpriority="high"
+          class="page-transition__logo"
+        />
+        <span class="page-transition__line"></span>
+      </div>
+    </div>
+
+    <!-- Site header -->
+    <header
+      id="site-header"
+      class="fixed inset-x-0 top-0 z-30 border-b border-[rgba(183,183,183,0.2)]"
+    >
+      <div class="site-container flex items-center justify-between py-[12.5px]">
+        <a
+          href="/index.html"
+          class="js-header-logo shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+        >
+          <img
+            src="/assets/logos/vedvan-latest-logo-yellow.png"
+            alt="Vedvan — Elemental living"
+            width="191"
+            height="61"
+            class="h-12 w-auto md:h-[61px]"
+          />
+        </a>
+
+        <nav
+          aria-label="Primary"
+          class="js-header-nav hidden items-center gap-6 lg:flex xl:gap-[38px]"
+        >
+          <ul
+            class="flex items-center gap-6 text-base leading-[normal] text-white xl:gap-[38px]"
+          >
+          <li>
+            <a
+              href="/about.html"
+              class="hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              >ABOUT US</a
+            >
+          </li>
+            <li>
+              <a
+                href="/index.html#experience"
+                class="hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >EXPERIENCE</a
+              >
+            </li>
+            <li>
+              <a
+                href="/index.html#wellness-community"
+                class="hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >WELLNESS</a
+              >
+            </li>
+            <li>
+              <a
+                href="/index.html#community"
+                class="hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >RESIDENCES</a
+              >
+            </li>
+            <li>
+              <a
+                href="/blogs.html"
+                class="hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >BLOGS</a
+              >
+            </li>
+          </ul>
+          <a
+            href="/contact.html"
+            class="js-header-cta bubble-btn cursor-pointer border border-gold px-[27px] py-[9.5px] text-base font-semibold leading-[normal] text-white"
+          >
+            PRIVATE VISIT
+          </a>
+        </nav>
+
+        <button
+          type="button"
+          class="js-nav-toggle flex size-11 cursor-pointer flex-col items-center justify-center gap-[5px] lg:hidden focus-visible:outline-2 focus-visible:outline-white"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Open menu"
+        >
+          <span class="h-0.5 w-6 bg-white"></span>
+          <span class="h-0.5 w-6 bg-white"></span>
+          <span class="h-0.5 w-6 bg-white"></span>
+        </button>
+      </div>
+
+      <div id="mobile-menu" class="bg-[#0c1611]/95 lg:hidden">
+        <div class="mobile-menu-inner">
+          <nav
+            aria-label="Mobile"
+            class="site-container flex flex-col gap-1 pb-6 pt-2"
+          >
+          <a href="/about.html" class="py-3 text-base text-white"
+          >ABOUT US</a
+        >
+            <a href="/index.html#experience" class="py-3 text-base text-white"
+              >EXPERIENCE</a
+            >
+            <a href="/index.html#wellness-community" class="py-3 text-base text-white"
+              >WELLNESS</a
+            >
+            <a href="/index.html#community" class="py-3 text-base text-white"
+              >RESIDENCES</a
+            >
+            <a href="/blogs.html" class="py-3 text-base text-white"
+              >BLOGS</a
+            >
+          
+            <a
+              href="/contact.html"
+              class="mt-3 bg-gold px-7 py-3 text-center text-base font-semibold text-white"
+              >PRIVATE VISIT</a
+            >
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="page not-found-page js-page">
+      <section class="not-found" aria-labelledby="not-found-title">
+        <img
+          src="/assets/images/air-mountain-sky.jpg"
+          alt=""
+          width="2880"
+          height="1614"
+          fetchpriority="high"
+          class="page-hero__img js-hero-image"
+        />
+        <span class="not-found__veil" aria-hidden="true"></span>
+
+        <div class="not-found__inner js-reveal-block">
+          <p class="page-eyebrow page-eyebrow--light page-eyebrow--rules js-reveal-line">Error 404 · Page not found</p>
+
+          <p class="not-found__code js-reveal-line" aria-hidden="true">
+            <span>4</span><span class="not-found__zero">0<span class="not-found__glyph"></span></span><span>4</span>
+          </p>
+
+          <h1 class="not-found__title page-display js-reveal-line" id="not-found-title">This path leads back to nature</h1>
+          <p class="not-found__text js-reveal-line">
+            The page you were looking for has wandered off the trail. It may have been moved, renamed or never existed.
+            Let us guide you back.
+          </p>
+          <p class="not-found__path js-not-found-path" hidden></p>
+
+          <div class="not-found__actions js-reveal-line">
+            <a href="/index.html" class="page-btn bubble-btn not-found__btn">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M3.5 6.5V13.5h9V6.5" stroke-linejoin="round"/></svg>
+              Back to Home
+            </a>
+            <a href="/contact.html" class="page-btn bubble-btn not-found__btn not-found__btn--ghost">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5h12v9H2zM2 4l6 4.5L14 4" stroke-linejoin="round"/></svg>
+              Contact Us
+            </a>
+          </div>
+
+          <ul class="not-found__links js-reveal-line" aria-label="Popular pages">
+            <li><a href="/about.html">About Us</a></li>
+            <li><a href="/index.html#experience">Experience</a></li>
+            <li><a href="/index.html#community">Residences</a></li>
+            <li><a href="/blogs.html">Blogs</a></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer" class="px-5 pb-12 pt-16 md:px-12">
+      <div class="mx-auto flex max-w-[1280px] flex-col items-center gap-[30px]">
+        <a
+          href="/index.html"
+          class="js-footer-logo focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+        >
+          <img
+            src="/assets/logos/vedvan-latest-logo-yellow.png"
+            alt="Vedvan — Elemental living"
+            width="266"
+            height="85"
+            loading="lazy"
+            class="h-[85px] w-[266px]"
+          />
+        </a>
+
+        <nav aria-label="Footer" class="pb-10">
+          <ul
+            class="flex flex-wrap justify-center gap-x-10 gap-y-4 text-xs uppercase leading-4 tracking-[1.2px] text-white/70"
+          >
+            <li>
+              <a
+                href="/about.html"
+                class="hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >ABOUT US</a
+              >
+            </li>
+            <li>
+              <a
+                href="/index.html#experience"
+                class="hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >EXPERIENCE</a
+              >
+            </li>
+            <li>
+              <a
+                href="/index.html#wellness-community"
+                class="hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >WELLNESS</a
+              >
+            </li>
+            <li>
+              <a
+                href="/index.html#community"
+                class="hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >RESIDENCES</a
+              >
+            </li>
+            <li>
+              <a
+                href="/blogs.html"
+                class="hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >BLOGS</a
+              >
+            </li>
+            <li>
+              <a
+                href="/contact.html"
+                class="hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >PRIVATE VISIT</a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                onclick="event.preventDefault()"
+                class="hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >CAREERS</a
+              >
+            </li>
+          </ul>
+        </nav>
+
+        <ul class="flex items-center gap-6" aria-label="Social media">
+          <li>
+            <a
+              href="#"
+              aria-label="Instagram"
+              class="flex size-9 items-center justify-center rounded-full border border-white/20 hover:border-white/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              ><img
+                src="/assets/icons/instagram.svg"
+                alt=""
+                width="16"
+                height="16"
+                class="size-4"
+            /></a>
+          </li>
+          <li>
+            <a
+              href="#"
+              aria-label="Facebook"
+              class="flex size-9 items-center justify-center rounded-full border border-white/20 hover:border-white/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              ><img
+                src="/assets/icons/facebook.svg"
+                alt=""
+                width="16"
+                height="16"
+                class="size-4"
+            /></a>
+          </li>
+          <li>
+            <a
+              href="#"
+              aria-label="YouTube"
+              class="flex size-9 items-center justify-center rounded-full border border-white/20 hover:border-white/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              ><img
+                src="/assets/icons/youtube.svg"
+                alt=""
+                width="16"
+                height="16"
+                class="size-4"
+            /></a>
+          </li>
+          <li>
+            <a
+              href="#"
+              aria-label="LinkedIn"
+              class="flex size-9 items-center justify-center rounded-full border border-white/20 hover:border-white/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              ><img
+                src="/assets/icons/linkedin.svg"
+                alt=""
+                width="16"
+                height="16"
+                class="size-4"
+            /></a>
+          </li>
+          <li>
+            <a
+              href="#"
+              aria-label="X (Twitter)"
+              class="flex size-9 items-center justify-center rounded-full border border-white/20 hover:border-white/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              ><img
+                src="/assets/icons/x.svg"
+                alt=""
+                width="16"
+                height="16"
+                class="size-4"
+            /></a>
+          </li>
+        </ul>
+
+        <div
+          class="flex w-full flex-col items-center gap-4 border-t border-white/10 pt-[33px] text-center text-[11px] leading-[16.5px] tracking-[0.55px] lg:flex-row lg:justify-between lg:text-left"
+        >
+          <p class="font-jakarta text-white/50">
+            © 2026 Vedvan. All Rights Reserved. Digital Media Planned by Ritz
+            Media World.
+          </p>
+          <ul
+            class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-inter"
+          >
+            <li>
+              <span class="text-white/50">Privacy Policy</span>
+            </li>
+            <li class="font-jakarta text-white/50" aria-hidden="true">•</li>
+            <li>
+              <span class="text-white/50">Terms &amp; Conditions</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <!-- TODO: replace href with https://wa.me/91XXXXXXXXXX, add target="_blank" rel="noopener noreferrer", and remove onclick -->
+    <a
+      href="#"
+      onclick="event.preventDefault()"
+      aria-label="Chat with us on WhatsApp"
+      class="whatsapp-float"
+    >
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false">
+        <path
+          fill="currentColor"
+          d="M16.003 3C8.832 3 3 8.83 3 15.997c0 2.293.6 4.533 1.74 6.507L3 29l6.65-1.71a12.96 12.96 0 0 0 6.35 1.66h.003C23.17 28.95 29 23.12 29 15.953 29 8.79 23.173 3 16.003 3Zm0 23.76h-.003a10.77 10.77 0 0 1-5.49-1.503l-.393-.233-3.947 1.014 1.054-3.847-.257-.394a10.73 10.73 0 0 1-1.65-5.8c0-5.95 4.843-10.79 10.79-10.79 5.947 0 10.787 4.84 10.787 10.747 0 5.957-4.84 10.806-10.89 10.806Zm5.917-8.083c-.323-.163-1.917-.946-2.214-1.054-.297-.107-.513-.163-.73.163-.216.324-.837 1.054-1.027 1.27-.19.217-.377.244-.7.08-.324-.162-1.367-.503-2.603-1.606-.963-.857-1.613-1.917-1.8-2.24-.19-.324-.02-.5.142-.66.146-.146.324-.38.487-.57.163-.19.216-.324.324-.54.107-.217.053-.407-.027-.57-.08-.163-.73-1.76-1-2.41-.264-.633-.53-.547-.73-.557l-.62-.01c-.217 0-.57.08-.867.407-.297.323-1.137 1.11-1.137 2.71 0 1.597 1.163 3.14 1.327 3.357.163.217 2.29 3.497 5.547 4.903.776.334 1.38.534 1.85.684.777.247 1.484.21 2.044.127.623-.093 1.917-.783 2.187-1.54.27-.757.27-1.407.19-1.54-.08-.137-.297-.217-.62-.38Z"
+        />
+      </svg>
+    </a>
+  </body>
+</html>

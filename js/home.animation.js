@@ -819,32 +819,11 @@
     const section = document.getElementById("vision-mission");
     if (!section || prefersReducedMotion) return;
 
-    const { margin, text, image } = CONFIG.visionMission.reveal;
-    const blocks = new Map();
-
-    const addBlock = (el, build) => {
-      if (!el) return;
-      const tl = gsap.timeline({ paused: true });
-      build(tl);
-      blocks.set(el, tl);
-    };
-    const revealLines = (tl, lines) =>
-      tl.fromTo(
-        lines,
-        { y: text.y, autoAlpha: 0, filter: `blur(${text.blur}px)` },
-        {
-          y: 0,
-          autoAlpha: 1,
-          filter: "blur(0px)",
-          duration: text.duration,
-          ease: text.ease,
-          stagger: text.stagger,
-        },
-      );
+    const reveals = createBlockReveals();
 
     const heading = section.querySelector(".js-section-heading");
-    addBlock(heading, (tl) =>
-      revealLines(
+    reveals.add(heading, (tl) =>
+      reveals.lines(
         tl,
         [heading, section.querySelector(".js-butterfly")].filter(Boolean),
       ),
@@ -854,41 +833,102 @@
       .querySelectorAll(".js-vision-row, .js-mission-row")
       .forEach((row, i) => {
         const content = row.querySelector(".js-section-content");
-        addBlock(content, (tl) =>
-          revealLines(tl, content.querySelectorAll("h3, p")),
+        reveals.add(content, (tl) =>
+          reveals.lines(tl, content.querySelectorAll("h3, p")),
         );
 
         const img = row.querySelector(".js-reveal-image");
-        addBlock(img?.parentElement, (tl) =>
-          tl.fromTo(
-            img,
-            {
-              clipPath: i % 2 ? "inset(0% 100% 0% 0%)" : "inset(0% 0% 0% 100%)",
-            },
-            {
-              clipPath: "inset(0% 0% 0% 0%)",
-              duration: image.duration,
-              ease: image.ease,
-              delay: image.delay,
-            },
-          ),
+        reveals.add(img?.parentElement, (tl) =>
+          reveals.image(tl, img, i % 2 ? "left" : "right"),
         );
       });
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach(
-          ({ target, isIntersecting, boundingClientRect, rootBounds }) => {
-            const tl = blocks.get(target);
-            if (isIntersecting) tl.play();
-            else if (rootBounds && boundingClientRect.top >= rootBounds.bottom)
-              tl.reverse();
-          },
-        );
+    reveals.observe();
+  }
+
+  // Timed block reveals (CONFIG.visionMission.reveal), shared by Vision & Mission and the About page. Each block's
+  // paused timeline plays once the block's top crosses `margin` above the viewport bottom, and rewinds after it
+  // leaves through the bottom.
+  function createBlockReveals() {
+    const { margin, text, image } = CONFIG.visionMission.reveal;
+    const blocks = new Map();
+
+    return {
+      add(el, build) {
+        if (!el) return;
+        const tl = gsap.timeline({ paused: true });
+        build(tl);
+        blocks.set(el, tl);
       },
-      { rootMargin: margin },
-    );
-    blocks.forEach((_, el) => observer.observe(el));
+      // Lines rise out of a blur one after another
+      lines: (tl, lines, position) =>
+        tl.fromTo(
+          lines,
+          { y: text.y, autoAlpha: 0, filter: `blur(${text.blur}px)` },
+          {
+            y: 0,
+            autoAlpha: 1,
+            filter: "blur(0px)",
+            duration: text.duration,
+            ease: text.ease,
+            stagger: text.stagger,
+          },
+          position,
+        ),
+      // The image wipes open from its left or right edge
+      image: (tl, img, from) =>
+        tl.fromTo(
+          img,
+          {
+            clipPath:
+              from === "left" ? "inset(0% 100% 0% 0%)" : "inset(0% 0% 0% 100%)",
+          },
+          {
+            clipPath: "inset(0% 0% 0% 0%)",
+            duration: image.duration,
+            ease: image.ease,
+            delay: image.delay,
+          },
+        ),
+      observe() {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach(
+              ({ target, isIntersecting, boundingClientRect, rootBounds }) => {
+                const tl = blocks.get(target);
+                if (isIntersecting) tl.play();
+                else if (
+                  rootBounds &&
+                  boundingClientRect.top >= rootBounds.bottom
+                )
+                  tl.reverse();
+              },
+            );
+          },
+          { rootMargin: margin },
+        );
+        blocks.forEach((_, el) => observer.observe(el));
+      },
+    };
+  }
+
+  // Inner pages (about.html, contact.html): every `.js-reveal-block` (section intros, images, text columns, cards)
+  // reveals its `.js-reveal-line`s and wipes in its `.js-reveal-image` (from `data-reveal-from`) like Vision & Mission.
+  // A block's lines follow its image (e.g. a leader's stat card).
+  function initPageReveal() {
+    const page = document.querySelector(".js-page");
+    if (!page || prefersReducedMotion) return;
+
+    const reveals = createBlockReveals();
+    page.querySelectorAll(".js-reveal-block").forEach((block) => {
+      const img = block.querySelector(".js-reveal-image");
+      const lines = block.querySelectorAll(".js-reveal-line");
+      reveals.add(block, (tl) => {
+        if (img) reveals.image(tl, img, img.dataset.revealFrom);
+        if (lines.length) reveals.lines(tl, lines, img ? 0.6 : 0);
+      });
+    });
+    reveals.observe();
   }
 
   function initVisionMissionWatermark() {
@@ -2053,6 +2093,7 @@
     initSection10LocationAnimation();
     initSection10DestinationFloat();
     initSection11VisitAnimation();
+    initPageReveal();
     initFooterAnimation();
   }
 
