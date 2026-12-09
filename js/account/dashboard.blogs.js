@@ -335,7 +335,7 @@
 
   function renderChart(el, data) {
     var W = el.clientWidth || 600;
-    var H = W < 480 ? 220 : 280;
+    var H = Number(el.getAttribute("data-height")) || (W < 480 ? 220 : 280);
     var m = { t: 16, r: 16, b: 28, l: 40 };
     var iw = W - m.l - m.r;
     var ih = H - m.t - m.b;

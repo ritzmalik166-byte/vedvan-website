@@ -165,6 +165,7 @@
       a.classList.toggle("is-active", a.getAttribute("href") === "#" + view);
     });
     window.scrollTo(0, 0);
+    document.dispatchEvent(new CustomEvent("dash:route", { detail: { view: view } }));
 
     if (view === "overview") loadOverview();
     if (view === "users") loadUsers();
@@ -180,6 +181,9 @@
     setAvatar($("side-avatar"), me);
     $("side-name").textContent = me.fullName;
     $("side-role").textContent = me.role;
+    setAvatar($("bar-avatar"), me);
+    $("bar-name").textContent = me.fullName;
+    $("bar-role").textContent = me.role;
     $("profile-name").textContent = me.fullName;
     $("profile-handle").textContent = "@" + me.userName;
     $("profile-status").outerHTML = '<span id="profile-status">' + statusBadge(me.accountStatus) + "</span>";
@@ -493,7 +497,7 @@
     return allFeatures;
   }
 
-  var FEATURE_NAMES = { blogs: "Blogs", analytics: "Blog analytics", activity: "Blog activity", enquiries: "Enquiries" };
+  var FEATURE_NAMES = { blogs: "Blogs", analytics: "Blog analytics", activity: "Dashboard activities", enquiries: "Enquiries" };
   function featureBadges(keys) {
     return (keys || [])
       .map(function (k) {
@@ -755,6 +759,12 @@
   // Shared with dashboard.blogs.js
   window.VedvanDash = {
     toast: toast,
+    refreshCounts: function () {
+      if (isAdmin) refreshCounts();
+    },
+    isAdmin: function () {
+      return isAdmin;
+    },
     confirmDialog: confirmDialog,
     fmtDate: fmtDate,
     avatarHtml: avatarHtml,
