@@ -512,13 +512,33 @@ h3 {
   overflow: hidden;
   background: var(--white);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  position: relative;
   text-decoration: none;
-  animation: rise 0.7s var(--ease) both;
-  transition: box-shadow 0.4s var(--ease), transform 0.4s var(--ease);
+  /* "backwards", not "both": a fill that holds the end state would also hold transform and stop the hover from easing */
+  animation: rise 0.7s var(--ease) backwards;
+  transition: box-shadow 0.6s var(--ease), transform 0.6s var(--ease);
 }
-.story:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.12);
+/* Gold line that draws across the bottom of the card on hover */
+.story::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--bronze);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s var(--ease);
+}
+.story:hover,
+.story:focus-visible {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 48px rgba(2, 57, 26, 0.14);
+}
+.story:hover::after,
+.story:focus-visible::after {
+  transform: scaleX(1);
 }
 @keyframes rise {
   from {
@@ -527,10 +547,22 @@ h3 {
   }
 }
 .story__media {
+  position: relative;
   flex: none;
   height: 270px;
   overflow: hidden;
   background: var(--mist);
+}
+.story__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(2, 57, 26, 0.28), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.6s var(--ease);
+}
+.story:hover .story__media::after {
+  opacity: 1;
 }
 .story__media img {
   width: 100%;
@@ -538,8 +570,9 @@ h3 {
   object-fit: cover;
   transition: transform 1s var(--ease);
 }
-.story:hover .story__media img {
-  transform: scale(1.05);
+.story:hover .story__media img,
+.story:focus-visible .story__media img {
+  transform: scale(1.06);
 }
 .story__body {
   display: flex;
@@ -576,6 +609,10 @@ h3 {
   font-size: 24px;
   line-height: 32px;
   color: var(--pine);
+  transition: color 0.4s var(--ease);
+}
+.story:hover .story__title {
+  color: var(--bronze);
 }
 .story__excerpt {
   margin-top: 12px;

@@ -936,8 +936,9 @@ select {
   gap: 32px;
   padding: 40px 0 88px;
 }
-/* Below lg the left column dissolves so share sits above the article and latest goes last */
-.article-left {
+/* Below lg both side columns dissolve: share sits above the article, the form after it, latest last */
+.article-left,
+.article-right {
   display: contents;
 }
 .share-block {
@@ -950,7 +951,7 @@ select {
   grid-area: main;
   min-width: 0;
 }
-.article-right {
+.enquiry {
   grid-area: right;
   min-width: 0;
 }
@@ -962,40 +963,47 @@ select {
 }
 @media (min-width: 1024px) {
   .article-layout {
-    grid-template-columns: 210px minmax(0, 1fr) 290px;
+    grid-template-columns: 220px minmax(0, 1fr) 300px;
     grid-template-areas: "left main right";
-    gap: 32px;
+    gap: 36px;
     align-items: start;
-  }
-  .article-left {
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-    grid-area: left;
   }
   .article-left,
   .article-right {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
     position: sticky;
     top: 104px;
     max-height: calc(100vh - 104px);
     overflow-y: auto;
     scrollbar-width: none;
   }
-  /* Room for the card shadow, which the scroll box would otherwise clip */
+  .article-left {
+    grid-area: left;
+    gap: 28px;
+  }
   .article-right {
-    padding: 0 24px 48px;
-    margin: 0 -24px -48px;
+    grid-area: right;
+    gap: 20px;
   }
-  .article-right .enquiry {
-    box-shadow: 0 14px 30px rgba(2, 57, 26, 0.18);
+  /* Share icons: top of the right column, starting at its left edge, above the form */
+  .share-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
   }
-  .article-left .share {
+  .share-block .side-title {
+    margin: 0;
+  }
+  .share {
     gap: 6px;
   }
-  .article-left .share a,
-  .article-left .share button {
-    width: 36px;
-    height: 36px;
+  .share a,
+  .share button {
+    width: 34px;
+    height: 34px;
   }
   .article-left::-webkit-scrollbar,
   .article-right::-webkit-scrollbar {
@@ -1004,16 +1012,16 @@ select {
 }
 @media (min-width: 1280px) {
   .article-layout {
-    grid-template-columns: 240px minmax(0, 1fr) 340px;
+    grid-template-columns: 250px minmax(0, 1fr) 320px;
     gap: 56px;
   }
-  .article-left .share {
+  .share {
     gap: 8px;
   }
-  .article-left .share a,
-  .article-left .share button {
-    width: 40px;
-    height: 40px;
+  .share a,
+  .share button {
+    width: 36px;
+    height: 36px;
   }
 }
 
@@ -1048,29 +1056,36 @@ select {
 .share button {
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
   border: 1px solid var(--sage);
   border-radius: 50%;
   background: var(--white);
   color: var(--forest);
   cursor: pointer;
-  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
 }
 .share a:hover,
 .share button:hover {
   background: var(--forest);
   border-color: var(--forest);
   color: var(--cream);
-  transform: translateY(-2px);
+}
+.share-eyebrow {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
 }
 @media (max-width: 1023px) {
   .share-block {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
     max-width: 760px;
     width: 100%;
     margin: 0 auto;
@@ -1082,37 +1097,38 @@ select {
   }
 }
 
-/* Latest stories */
+/* Latest stories: image on top, title and date below, square corners */
 .latest-list {
   display: grid;
-  gap: 16px;
+  gap: 24px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .latest-item {
-  display: grid;
-  grid-template-columns: 64px minmax(0, 1fr);
+  display: flex;
+  flex-direction: column;
   gap: 12px;
-  align-items: center;
   text-decoration: none;
   color: inherit;
 }
 .latest-item__img {
-  width: 64px;
-  height: 64px;
-  border-radius: 12px;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 0;
   overflow: hidden;
   background: var(--mist);
 }
 .latest-item__img img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.5s var(--ease);
+  transition: transform 0.6s var(--ease);
 }
 .latest-item:hover .latest-item__img img {
-  transform: scale(1.08);
+  transform: scale(1.06);
 }
 .latest-item strong {
   display: -webkit-box;
@@ -1121,17 +1137,19 @@ select {
   overflow: hidden;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.35;
   color: var(--forest);
+  transition: color 0.3s;
 }
 .latest-item:hover strong {
   color: var(--gold-deep);
 }
 .latest-item time {
   display: block;
-  margin-top: 4px;
+  margin-top: 6px;
   font-size: 12px;
+  letter-spacing: 0.04em;
   color: var(--muted);
 }
 @media (max-width: 1023px) {
@@ -1149,51 +1167,38 @@ select {
   }
   .latest-list {
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
-    gap: 20px;
-  }
-  .latest-item {
-    grid-template-columns: 1fr;
-    align-items: start;
-    gap: 12px;
-  }
-  .latest-item__img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 10;
-    border-radius: 14px;
+    gap: 24px;
   }
   .latest-item strong {
     font-size: 18px;
   }
 }
 
-/* Enquiry form */
+/* Enquiry form: compact, square, underlined fields */
 .enquiry {
   position: relative;
-  padding: 28px 24px;
-  border-radius: 22px;
-  background:
-    radial-gradient(circle at 100% 0%, rgba(182, 169, 110, 0.22), transparent 55%),
-    var(--forest);
+  padding: 24px 22px 22px;
+  border-top: 3px solid var(--gold);
+  border-radius: 0;
+  background: var(--forest);
   color: var(--cream);
-  box-shadow: 0 24px 50px rgba(2, 57, 26, 0.22);
-  overflow: hidden;
 }
 @media (max-width: 1023px) {
   .enquiry {
     max-width: 760px;
+    width: 100%;
     margin: 0 auto;
-    padding: 32px;
+    padding: 28px;
   }
 }
 @media (max-width: 479px) {
   .enquiry {
-    padding: 26px 20px;
+    padding: 24px 20px;
   }
 }
 .enquiry__eyebrow {
-  margin: 0 0 8px;
-  font-size: 11px;
+  margin: 0 0 6px;
+  font-size: 10px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--gold);
@@ -1202,22 +1207,23 @@ select {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 26px;
-  line-height: 1.2;
+  font-size: 21px;
+  line-height: 1.25;
 }
 .enquiry__lead {
-  margin: 8px 0 20px;
-  font-size: 14px;
-  line-height: 1.6;
-  color: var(--sage);
+  margin: 6px 0 18px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(243, 235, 221, 0.72);
 }
 .enquiry__form {
   display: grid;
-  gap: 12px;
+  gap: 14px;
 }
 @media (min-width: 600px) and (max-width: 1023px) {
   .enquiry__form {
     grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
   }
   .enq-types,
   .enq-msg,
@@ -1229,11 +1235,10 @@ select {
 .enq-types {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 4px;
-  margin: 0 0 4px;
-  padding: 4px;
-  border: 1px solid rgba(243, 235, 221, 0.18);
-  border-radius: 999px;
+  margin: 0 0 2px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid rgba(243, 235, 221, 0.18);
 }
 .enq-types label {
   position: relative;
@@ -1246,31 +1251,38 @@ select {
 }
 .enq-types span {
   display: block;
-  padding: 9px 4px;
-  border-radius: 999px;
+  padding: 6px 2px 9px;
   text-align: center;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 500;
-  color: var(--sage);
-  transition: background 0.2s, color 0.2s;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(243, 235, 221, 0.6);
+  box-shadow: inset 0 -2px 0 transparent;
+  transition: color 0.2s, box-shadow 0.2s;
+}
+.enq-types label:hover span {
+  color: var(--cream);
 }
 .enq-types input:checked + span {
-  background: var(--gold);
-  color: var(--night);
+  color: var(--gold);
+  box-shadow: inset 0 -2px 0 var(--gold);
 }
 .enq-types input:focus-visible + span {
-  outline: 2px solid var(--gold-soft);
+  outline: 1px solid var(--gold-soft);
   outline-offset: 2px;
 }
 .enq-field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 2px;
   min-width: 0;
 }
 .enq-field label {
-  font-size: 12px;
-  color: var(--gold-soft);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(243, 235, 221, 0.6);
 }
 .enq-field label span {
   color: var(--sage);
@@ -1278,24 +1290,26 @@ select {
 }
 .enq-field input {
   width: 100%;
-  height: 46px;
-  padding: 0 14px;
-  border: 1px solid rgba(243, 235, 221, 0.2);
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.96);
-  color: var(--ink);
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid rgba(243, 235, 221, 0.3);
+  border-radius: 0;
+  background: transparent;
+  color: var(--cream);
   font-size: 14px;
   outline: none;
-  color-scheme: light;
-  transition: box-shadow 0.2s, border-color 0.2s;
+  color-scheme: dark;
+  transition: border-color 0.2s;
+}
+.enq-field input::placeholder {
+  color: rgba(243, 235, 221, 0.35);
 }
 .enq-field input:focus {
-  border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(182, 169, 110, 0.35);
+  border-bottom-color: var(--gold);
 }
 .enq-field input[aria-invalid="true"] {
-  border-color: #f2a99c;
-  box-shadow: 0 0 0 3px rgba(242, 169, 156, 0.3);
+  border-bottom-color: #f2a99c;
 }
 .enq-hp {
   position: absolute;
@@ -1306,19 +1320,19 @@ select {
 }
 .enq-msg {
   margin: 0;
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: rgba(242, 169, 156, 0.16);
+  padding: 8px 10px;
+  border-left: 2px solid #f2a99c;
+  background: rgba(242, 169, 156, 0.1);
   color: #ffd9d1;
-  font-size: 13px;
+  font-size: 12px;
 }
 .enq-submit {
-  height: 50px;
-  margin-top: 4px;
-  border-radius: 999px;
+  height: 44px;
+  margin-top: 6px;
+  border-radius: 0;
   font-weight: 600;
-  font-size: 14px;
-  letter-spacing: 0.06em;
+  font-size: 12px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   cursor: pointer;
   /* colours + bubble hover: .bubble-btn--cta in css/home.style.css */
@@ -1331,12 +1345,11 @@ select {
   margin: 0;
   font-size: 11px;
   line-height: 1.5;
-  color: var(--sage);
-  opacity: 0.75;
+  color: rgba(243, 235, 221, 0.5);
   text-align: center;
 }
 .enq-done {
-  padding: 16px 0 4px;
+  padding: 12px 0 4px;
   text-align: center;
   color: var(--gold);
 }
@@ -1347,13 +1360,13 @@ select {
   margin: 0 0 6px;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 24px;
+  font-size: 21px;
   color: var(--cream);
 }
 .enq-done p {
   margin: 0;
-  color: var(--sage);
-  font-size: 14px;
+  color: rgba(243, 235, 221, 0.72);
+  font-size: 13px;
 }
 .enq-done .side-link {
   color: var(--gold-soft);

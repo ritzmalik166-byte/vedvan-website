@@ -112,13 +112,23 @@
     controller = new AbortController();
     var q = new URLSearchParams({ page: state.page, limit: PER_PAGE, sort: "newest" });
     if (state.category) q.set("category", state.category);
-    if (featured) q.set("exclude", featured._id);
+    // The featured story is left out of "All stories" only: in a category it must still be listed
+    if (featured && !state.category) q.set("exclude", featured._id);
 
     try {
       var res = await B.get("/blogs?" + q, { signal: controller.signal });
       if (res.page > res.pages && res.total) {
         state.page = res.pages;
         return loadGrid(scroll);
+      }
+      // Older API versions ignore ?category=: filter here too so the chips always work
+      if (state.category && res.blogs.some(function (b) { return b.category !== state.category; })) {
+        res.blogs = res.blogs.filter(function (b) {
+          return b.category === state.category;
+        });
+        res.total = res.blogs.length;
+        res.pages = 1;
+        res.page = 1;
       }
       renderGrid(res);
       if (scroll) $("chips").scrollIntoView({ behavior: "smooth", block: "start" });
