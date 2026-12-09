@@ -138,7 +138,7 @@
     var author = b.author ? esc(b.author.fullName) : "Former member";
     return (
       '<article class="blog-item" data-id="' + esc(b._id) + '" data-title="' + esc(b.title) + '">' +
-      '<div class="blog-item__cover">' + (b.imageSrc ? '<img src="' + esc(b.imageSrc) + '" alt="" loading="lazy" />' : "") +
+      '<div class="blog-item__cover">' + (b.imageSrc ? '<img src="' + esc(A.imageUrl(b.imageSrc)) + '" alt="" loading="lazy" />' : "") +
       '<span class="badge badge--' + esc(b.status) + '">' + esc(STATUS[b.status] || b.status) + "</span></div>" +
       '<div class="blog-item__body"><h3>' + esc(b.title) + "</h3>" +
       '<p class="blog-item__meta">' + (b.category ? esc(b.category) + " · " : "") + date + " · " + author + "</p>" +

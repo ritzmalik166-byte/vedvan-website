@@ -108,6 +108,29 @@
     });
   }
 
+  // ---------- images ----------
+  var API_URL = window.VEDVAN_ENV.API_URL;
+
+  /** True when the image is already hosted on Cloudinary (res.cloudinary.com). */
+  function isCloudinary(src) {
+    try {
+      return new URL(src).hostname === "res.cloudinary.com";
+    } catch (e) {
+      return false;
+    }
+  }
+
+  /**
+   * URL to put in an <img src>. Cloudinary images are used as they are, with no call to the image API.
+   * Anything else is loaded through the image API (the backend's /uploads), e.g. "blogs/a/a.jpg" -> API_URL/uploads/blogs/a/a.jpg.
+   */
+  function imageUrl(src) {
+    src = String(src == null ? "" : src).trim();
+    if (!src || isCloudinary(src)) return src;
+    if (/^(https?:|data:|blob:)/i.test(src)) return src; // already a full image API URL (or a local preview)
+    return API_URL + "/uploads/" + src.replace(/^\/+/, "").replace(/^uploads\//, "");
+  }
+
   function showAlert(el, message, type) {
     if (!el) return;
     el.className = "alert alert--" + (type || "error");
@@ -148,6 +171,8 @@
     routeAfterAuth: routeAfterAuth,
     logout: logout,
     esc: esc,
+    isCloudinary: isCloudinary,
+    imageUrl: imageUrl,
     showAlert: showAlert,
     setLoading: setLoading,
     initPasswordToggles: initPasswordToggles,

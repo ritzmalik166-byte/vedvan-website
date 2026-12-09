@@ -140,14 +140,14 @@
     if (b.metaKeywords && b.metaKeywords.length) setMeta("keywords", b.metaKeywords.join(", "));
     setMeta("og:title", b.metaTitle || b.title, true);
     setMeta("og:description", b.metaDescription || b.excerpt, true);
-    setMeta("og:image", b.imageSrc, true);
+    setMeta("og:image", B.imageUrl(b.imageSrc), true);
     setMeta("og:url", url, true);
 
     $("a-title").textContent = b.title;
     $("a-meta").innerHTML =
       B.authorHtml(b.author, b.publishedAt || b.updatedAt) +
       '<div class="meta-pills"><span>' + (b.readingTime || 1) + " min read</span></div>";
-    $("a-cover").innerHTML = '<img src="' + esc(b.imageSrc) + '" alt="' + esc(b.imageAlt || b.title) + '" fetchpriority="high" />';
+    $("a-cover").innerHTML = '<img src="' + esc(B.imageUrl(b.imageSrc)) + '" alt="' + esc(b.imageAlt || b.title) + '" fetchpriority="high" />';
     $("a-content").innerHTML = clean(b.content || "");
 
     $("a-keywords").innerHTML = (b.metaKeywords || [])
@@ -200,7 +200,7 @@
     $("latest-list").innerHTML = list
       .map(function (b) {
         return (
-          '<li><a class="latest-item" href="' + esc(B.blogUrl(b)) + '"><span class="latest-item__img"><img src="' + esc(b.imageSrc) + '" alt="" loading="lazy" /></span>' +
+          '<li><a class="latest-item" href="' + esc(B.blogUrl(b)) + '"><span class="latest-item__img"><img src="' + esc(B.imageUrl(b.imageSrc)) + '" alt="" loading="lazy" /></span>' +
           "<span><strong>" + esc(b.title) + '</strong><time datetime="' + esc(b.publishedAt) + '">' + esc(B.fmtDate(b.publishedAt)) + "</time></span></a></li>"
         );
       })

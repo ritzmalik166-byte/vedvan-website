@@ -48,14 +48,14 @@
   function avatarHtml(user, small) {
     var cls = "avatar" + (small ? " avatar--sm" : "");
     if (user && user.userProfileImage) {
-      return '<img class="' + cls + '" src="' + esc(user.userProfileImage) + '" alt="" />';
+      return '<img class="' + cls + '" src="' + esc(A.imageUrl(user.userProfileImage)) + '" alt="" />';
     }
     return '<div class="' + cls + '">' + esc(initials(user && user.fullName)) + "</div>";
   }
 
   function setAvatar(el, user) {
     if (user.userProfileImage) {
-      el.innerHTML = '<img src="' + esc(user.userProfileImage) + '" alt="' + esc(user.fullName) + '" style="width:100%;height:100%;object-fit:cover" />';
+      el.innerHTML = '<img src="' + esc(A.imageUrl(user.userProfileImage)) + '" alt="' + esc(user.fullName) + '" style="width:100%;height:100%;object-fit:cover" />';
     } else {
       el.textContent = initials(user.fullName);
     }

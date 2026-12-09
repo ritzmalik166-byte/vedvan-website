@@ -38,7 +38,7 @@
     var name = B.authorName(b.author);
     var dp =
       b.author && b.author.userProfileImage
-        ? '<img src="' + B.esc(b.author.userProfileImage) + '" alt="" loading="lazy" />'
+        ? '<img src="' + B.esc(B.imageUrl(b.author.userProfileImage)) + '" alt="" loading="lazy" />'
         : B.esc(B.initials(name).charAt(0));
     var eyebrow = (b.category ? B.esc(b.category) + "&nbsp;&nbsp;·&nbsp;&nbsp;" : "") + B.esc(minRead(b));
 
@@ -46,7 +46,7 @@
       '<div class="featured__media">' +
       '<span class="featured__frame" aria-hidden="true"></span>' +
       '<a class="featured__img" href="' + url + '" tabindex="-1" aria-hidden="true">' +
-      '<img src="' + B.esc(b.imageSrc) + '" alt="' + B.esc(b.imageAlt || "") + '" width="600" height="580" fetchpriority="high" />' +
+      '<img src="' + B.esc(B.imageUrl(b.imageSrc)) + '" alt="' + B.esc(b.imageAlt || "") + '" width="600" height="580" fetchpriority="high" />' +
       '<span class="tag">FEATURED STORY</span></a></div>' +
       '<div class="featured__text">' +
       '<p class="eyebrow">' + eyebrow + "</p>" +
@@ -69,7 +69,7 @@
     meta.push("<span>" + B.esc(minRead(b)) + "</span>");
     return (
       '<a class="story" href="' + B.blogUrl(b) + '" style="animation-delay:' + Math.min(i, 5) * 70 + 'ms">' +
-      '<div class="story__media"><img src="' + B.esc(b.imageSrc) + '" alt="' + B.esc(b.imageAlt || "") + '" width="405" height="270" loading="lazy" /></div>' +
+      '<div class="story__media"><img src="' + B.esc(B.imageUrl(b.imageSrc)) + '" alt="' + B.esc(b.imageAlt || "") + '" width="405" height="270" loading="lazy" /></div>' +
       '<div class="story__body">' +
       '<p class="meta">' + meta.join('<span class="meta__dot" aria-hidden="true"></span>') + "</p>" +
       '<h3 class="story__title">' + B.esc(b.title) + "</h3>" +

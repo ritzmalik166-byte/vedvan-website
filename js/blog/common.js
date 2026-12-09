@@ -1,6 +1,7 @@
 /* Shared by blogs.html and blog.html: API calls and card markup. The header comes from the homepage (js/home.nav.js, js/home.animation.js). */
 (function () {
   var API_BASE = window.VEDVAN_ENV.API_BASE; // from .env via js/env.js
+  var imageUrl = window.VedvanAuth.imageUrl; // Cloudinary as is, otherwise the image API
 
   /* ---------- visitor id for unique views (no personal data) ---------- */
   function sessionId() {
@@ -62,7 +63,7 @@
   }
   function dp(a) {
     return a && a.userProfileImage
-      ? '<span class="author__dp"><img src="' + esc(a.userProfileImage) + '" alt="" loading="lazy" /></span>'
+      ? '<span class="author__dp"><img src="' + esc(imageUrl(a.userProfileImage)) + '" alt="" loading="lazy" /></span>'
       : '<span class="author__dp" aria-hidden="true">' + esc(initials(authorName(a))) + "</span>";
   }
   /** Author picture + name + date. */
@@ -82,7 +83,7 @@
     opts = opts || {};
     return (
       '<a class="post' + (opts.featured ? " post--featured" : "") + '" href="' + blogUrl(b) + '" style="animation-delay:' + (opts.delay || 0) + 'ms">' +
-      '<div class="post__media"><img src="' + esc(b.imageSrc) + '" alt="' + esc(b.imageAlt || "") + '" loading="' + (opts.featured ? "eager" : "lazy") + '" />' +
+      '<div class="post__media"><img src="' + esc(imageUrl(b.imageSrc)) + '" alt="' + esc(b.imageAlt || "") + '" loading="' + (opts.featured ? "eager" : "lazy") + '" />' +
       (opts.featured ? '<span class="tag-featured">Latest story</span>' : "") + "</div>" +
       '<div class="post__body"><p class="post__meta">' + (opts.noAuthor ? "<span>" + esc(fmtDate(b.publishedAt)) + "</span>" : "") + "<span>" + (b.readingTime || 1) + " min read</span></p>" +
       '<h2 class="post__title">' + esc(b.title) + "</h2>" +
@@ -92,6 +93,7 @@
   }
 
   window.VedvanBlog = {
+    imageUrl: imageUrl,
     API_BASE: API_BASE,
     sessionId: sessionId,
     get: get,

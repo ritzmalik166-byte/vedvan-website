@@ -221,7 +221,7 @@
     $("status").value = b.status;
     keywords = (b.metaKeywords || []).slice();
     renderKeywords();
-    showCover(b.imageSrc);
+    showCover(A.imageUrl(b.imageSrc));
     quill.setContents([], "silent");
     quill.clipboard.dangerouslyPasteHTML(0, b.content || "", "silent");
     quill.history.clear();
