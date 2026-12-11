@@ -9,15 +9,14 @@
  */
 (function () {
   /* ---------------- settings: put the real numbers here ---------------- */
-  var CALL_NUMBER = "+910000000000"; // TODO: real sales number, with country code
-  var WHATSAPP_NUMBER = "910000000000"; // TODO: WhatsApp number, digits only with country code
+  var CALL_NUMBER = "+919516695266";
+  var WHATSAPP_NUMBER = "919516695266";
   var WHATSAPP_TEXT = "Hi, I'd like to know more about Vedvan.";
 
   // Popup image, resolved from this script's own location so it works on any page
   var SCRIPT_SRC = (document.currentScript && document.currentScript.src) || location.href;
   var POPUP_IMAGE = new URL("../assets/updates/Vedvan-Space-Dekstop-818-797px.jpg", SCRIPT_SRC).href;
 
-  var SUBMIT_LABEL ={ "site-visit": "Request site visit", "private-presentation": "Request presentation", brochure: "Get the brochure" };
 
   function svg(paths, size) {
     size = size || 22;
@@ -32,7 +31,8 @@
     whatsapp:
       '<svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.003 3C8.832 3 3 8.83 3 15.997c0 2.293.6 4.533 1.74 6.507L3 29l6.65-1.71a12.96 12.96 0 0 0 6.35 1.66h.003C23.17 28.95 29 23.12 29 15.953 29 8.79 23.173 3 16.003 3Zm0 23.76h-.003a10.77 10.77 0 0 1-5.49-1.503l-.393-.233-3.947 1.014 1.054-3.847-.257-.394a10.73 10.73 0 0 1-1.65-5.8c0-5.95 4.843-10.79 10.79-10.79 5.947 0 10.787 4.84 10.787 10.747 0 5.957-4.84 10.806-10.89 10.806Zm5.917-8.083c-.323-.163-1.917-.946-2.214-1.054-.297-.107-.513-.163-.73.163-.216.324-.837 1.054-1.027 1.27-.19.217-.377.244-.7.08-.324-.162-1.367-.503-2.603-1.606-.963-.857-1.613-1.917-1.8-2.24-.19-.324-.02-.5.142-.66.146-.146.324-.38.487-.57.163-.19.216-.324.324-.54.107-.217.053-.407-.027-.57-.08-.163-.73-1.76-1-2.41-.264-.633-.53-.547-.73-.557l-.62-.01c-.217 0-.57.08-.867.407-.297.323-1.137 1.11-1.137 2.71 0 1.597 1.163 3.14 1.327 3.357.163.217 2.29 3.497 5.547 4.903.776.334 1.38.534 1.85.684.777.247 1.484.21 2.044.127.623-.093 1.917-.783 2.187-1.54.27-.757.27-1.407.19-1.54-.08-.137-.297-.217-.62-.38Z"/></svg>',
     enquiry: svg('<path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12h5"/>'),
-    chat: svg('<path d="M4 5h16v11H9l-5 4V5Z"/><circle cx="9" cy="10.5" r=".6" fill="currentColor"/><circle cx="12" cy="10.5" r=".6" fill="currentColor"/><circle cx="15" cy="10.5" r=".6" fill="currentColor"/>', 26),
+    // concierge headset on the main button
+    chat: svg('<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.6"/><rect x="17" y="13" width="4" height="6" rx="1.6"/><path d="M19 19v.4a2.6 2.6 0 0 1-2.6 2.6H13"/>', 26),
     close: svg('<path d="M6 6l12 12M18 6 6 18"/>', 24),
     user: svg('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>', 18),
     phone: svg('<path d="M5 4h3.5L10 8.5 8 10a11 11 0 0 0 6 6l1.5-2 4.5 1.5V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/>', 18),
@@ -40,13 +40,6 @@
     date: svg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>', 18),
     done: svg('<circle cx="12" cy="12" r="10.5"/><path d="m7 12.5 3.2 3.2L17 9"/>', 44),
   };
-
-  function typeChip(value, label, checked) {
-    return (
-      '<label class="cfab-type"><input type="radio" name="enquiryType" value="' + value + '"' + (checked ? " checked" : "") + " />" +
-      '<span class="cfab-type__btn">' + label + "</span></label>"
-    );
-  }
 
   function field(id, label, icon, attrs) {
     return (
@@ -59,11 +52,10 @@
   var HTML =
     '<div class="cfab" id="cfab">' +
     '<ul class="cfab__menu" id="cfab-menu">' +
-    '<li style="--i:0"><a class="cfab__item cfab__item--call" href="tel:' + CALL_NUMBER + '" aria-label="Call us" data-tip="Call us" tabindex="-1">' + ICON.call + "</a></li>" +
+    '<li style="--i:0"><a class="cfab__item cfab__item--call" href="tel:' + CALL_NUMBER + '" tabindex="-1"><span class="cfab__label">Call us</span><span class="cfab__icon">' + ICON.call + "</span></a></li>" +
     '<li style="--i:1"><a class="cfab__item cfab__item--wa" href="https://wa.me/' + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(WHATSAPP_TEXT) +
-    '" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" data-tip="WhatsApp" tabindex="-1">' + ICON.whatsapp + "</a></li>" +
-    '<li style="--i:2"><button type="button" class="cfab__item cfab__item--enq" id="cfab-enq" aria-haspopup="dialog" aria-label="Send an enquiry" data-tip="Enquire" tabindex="-1">' +
-    ICON.enquiry + "</button></li>" +
+    '" target="_blank" rel="noopener noreferrer" tabindex="-1"><span class="cfab__label">WhatsApp</span><span class="cfab__icon">' + ICON.whatsapp + "</span></a></li>" +
+    '<li style="--i:2"><button type="button" class="cfab__item cfab__item--enq" id="cfab-enq" aria-haspopup="dialog" tabindex="-1"><span class="cfab__label">Enquire</span><span class="cfab__icon">' + ICON.enquiry + "</span></button></li>" +
     "</ul>" +
     '<button type="button" class="cfab__toggle" id="cfab-toggle" aria-expanded="false" aria-controls="cfab-menu" aria-label="Contact us">' +
     '<span class="cfab__toggle-open">' + ICON.chat + '</span><span class="cfab__toggle-close">' + ICON.close + "</span></button>" +
@@ -82,18 +74,14 @@
     '<h2 class="cfab-modal__title" id="cfab-title">Enquire now</h2>' +
     '<p class="cfab-modal__lead" id="cfab-lead">Tell us what you\'d like and our team will get in touch.</p>' +
     '<form class="cfab-form" id="cfab-form" novalidate>' +
-    '<fieldset class="cfab-types"><legend class="cfab-sr">Request type</legend>' +
-    typeChip("private-presentation", "Private presentation") +
-    typeChip("site-visit", "Site visit", true) +
-    typeChip("brochure", "Brochure") +
-    "</fieldset>" +
+    '<input type="hidden" name="enquiryType" value="private-presentation" />' +
     field("cfab-name", "Full name", ICON.user, 'name="name" autocomplete="name" maxlength="60" required placeholder="Your full name"') +
     field("cfab-phone", "Phone", ICON.phone, 'name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" required placeholder="98765 43210"') +
     field("cfab-email", "Email", ICON.mail, 'name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com"') +
     field("cfab-date", "Preferred date", ICON.date, 'name="preferredDate" type="date" required') +
     '<div class="cfab-hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label></div>' +
     '<p class="cfab-msg" id="cfab-msg" role="alert" hidden></p>' +
-    '<button type="submit" class="cfab-submit cfab-bubble" id="cfab-submit">Request site visit</button>' +
+    '<button type="submit" class="cfab-submit cfab-bubble" id="cfab-submit">Submit enquiry</button>' +
     '<p class="cfab-note">We\'ll only use your details to contact you about Vedvan.</p>' +
     "</form>" +
     '<div class="cfab-done" id="cfab-done" hidden>' + ICON.done +
@@ -215,16 +203,6 @@
     });
 
     /* ---------- form ---------- */
-    function syncType() {
-      var t = form.querySelector("input[name=enquiryType]:checked").value;
-      $("cfab-submit").textContent = SUBMIT_LABEL[t];
-      $("cfab-date-field").hidden = t === "brochure";
-    }
-    form.addEventListener("change", function (e) {
-      if (e.target.name === "enquiryType") syncType();
-    });
-    syncType();
-
     if (window.VedvanEnquiry) {
       window.VedvanEnquiry.attach(form, {
         wrap: function (input) {

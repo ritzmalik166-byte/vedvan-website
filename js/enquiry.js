@@ -135,8 +135,9 @@
     }
 
     function type() {
-      var r = form.querySelector('input[name="' + names.type + '"]:checked');
-      return r ? r.value : "site-visit";
+      // A hidden input fixes the type (the forms no longer offer a choice)
+      var r = form.elements[names.type];
+      return (r && r.value) || "private-presentation";
     }
     function needsDate() {
       return type() !== "brochure";

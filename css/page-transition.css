@@ -38,34 +38,41 @@ html.is-transitioning {
   scrollbar-color: #060f0d #060f0d;
 }
 
-/* Curtain panels overlap by 1px so no seams show while they cover the page */
-.page-transition__panel {
+/* Layered curtain: a forest-green layer leads, the deep layer follows. Each has a soft curved edge
+   (an ellipse at its top and bottom), so the curtain sweeps across like a wave rather than a flat panel.
+   Only transform moves, so the browser can animate it smoothly while the page loads. */
+.page-transition__layer {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  width: calc(25% + 1px);
+  inset: 0;
   background-color: #060f0d;
   will-change: transform;
 }
 
-.page-transition__panel:nth-child(1) { left: 0; }
-.page-transition__panel:nth-child(2) { left: 25%; }
-.page-transition__panel:nth-child(3) { left: 50%; }
-.page-transition__panel:nth-child(4) { left: 75%; }
-
-/* Gold hairlines just outside the panel edges, visible only while a panel is moving */
-.page-transition__panel::before,
-.page-transition__panel::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, rgba(201, 168, 106, 0), rgba(201, 168, 106, 0.55), rgba(201, 168, 106, 0));
+.page-transition__layer--accent {
+  background-color: #0e3a24;
 }
 
-.page-transition__panel::before { bottom: 100%; }
-.page-transition__panel::after { top: 100%; }
+.page-transition__layer::before,
+.page-transition__layer::after {
+  content: "";
+  position: absolute;
+  left: -25%;
+  width: 150%;
+  height: var(--pt-curve, 22vh);
+  border-radius: 50%;
+  background: inherit;
+}
+
+.page-transition__layer::before { top: calc(var(--pt-curve, 22vh) / -2); }
+.page-transition__layer::after { bottom: calc(var(--pt-curve, 22vh) / -2); }
+
+/* A gold hairline traces the leading curve of the deep layer */
+.page-transition__layer:not(.page-transition__layer--accent)::before {
+  box-shadow: 0 -1px 0 rgba(201, 168, 106, 0.45);
+}
+.page-transition__layer:not(.page-transition__layer--accent)::after {
+  box-shadow: 0 1px 0 rgba(201, 168, 106, 0.45);
+}
 
 .page-transition__brand {
   position: relative;

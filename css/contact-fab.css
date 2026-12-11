@@ -19,15 +19,15 @@
   --cfab-gold-line: #b6a96e;
   --cfab-cream: #f3ebdd;
   --cfab-size: 52px;
-  --cfab-item: 46px;
-  --cfab-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --cfab-item: 38px;
+  --cfab-ease: cubic-bezier(0.16, 1, 0.3, 1);
   position: fixed;
   right: max(16px, env(safe-area-inset-right));
   bottom: max(16px, env(safe-area-inset-bottom));
   z-index: 90; /* below the page-transition overlay (100) */
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-end;
   gap: 12px;
   font-family: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
@@ -36,23 +36,34 @@
 .cfab__menu {
   display: flex;
   flex-direction: column-reverse; /* first item (Call) sits closest to the main button */
-  align-items: center;
+  align-items: flex-end;
   gap: 12px;
   margin: 0;
-  padding: 0;
+  /* centres each pill's icon over the main button */
+  padding: 0 calc((var(--cfab-size) - var(--cfab-item)) / 2) 0 0;
   list-style: none;
   pointer-events: none;
 }
 
+/*
+ * Options glide up out of the main button one after another: a long, soft ease (no bounce), a slight
+ * scale-up and a fade, with each icon settling a beat later. Closing reverses it, top one first.
+ * Only opacity, translate and scale change, so it stays smooth even while the page is busy.
+ */
 .cfab__menu li {
+  /* distance from this option's centre down to the main button's centre */
+  --from: calc(var(--cfab-size) / 2 + 12px + var(--cfab-item) / 2 + var(--i) * (var(--cfab-item) + 12px));
   margin: 0;
   opacity: 0;
-  transform: translateY(18px) scale(0.4);
+  translate: 28px var(--from);
+  scale: 0.3;
+  transform-origin: right center;
+  will-change: translate, scale, opacity;
   transition:
-    opacity 0.2s ease,
-    transform 0.2s ease;
-  /* closing: top one goes first */
-  transition-delay: calc((2 - var(--i)) * 45ms);
+    opacity 0.28s cubic-bezier(0.4, 0, 1, 1),
+    translate 0.4s cubic-bezier(0.7, 0, 0.84, 0),
+    scale 0.4s cubic-bezier(0.7, 0, 0.84, 0);
+  transition-delay: calc((2 - var(--i)) * 40ms);
 }
 
 .cfab.is-open .cfab__menu {
@@ -61,90 +72,156 @@
 
 .cfab.is-open .cfab__menu li {
   opacity: 1;
-  transform: none;
+  translate: 0 0;
+  scale: 1;
   transition:
-    opacity 0.25s ease,
-    transform 0.4s var(--cfab-ease);
-  /* opening: one by one, Call first */
-  transition-delay: calc(var(--i) * 90ms);
-}
-
-.cfab__item {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--cfab-item);
-  height: var(--cfab-item);
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 9999px;
-  color: #fff;
-  text-decoration: none;
-  cursor: pointer;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
-  transition:
-    transform 0.25s var(--cfab-ease),
-    box-shadow 0.25s ease;
-  -webkit-tap-highlight-color: transparent;
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    translate 1.15s cubic-bezier(0.16, 1, 0.3, 1),
+    scale 1.15s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--i) * 110ms);
 }
 
 .cfab__item svg {
-  display: block;
+  opacity: 0;
+  transform: rotate(-30deg) scale(0.7);
+  transition:
+    opacity 0.2s ease,
+    transform 0.3s ease;
+}
+.cfab.is-open .cfab__item svg {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.45s ease,
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--i) * 110ms + 250ms);
 }
 
-.cfab__item--call {
+/* the name slides out of the icon once the pill has arrived */
+.cfab__menu .cfab__label {
+  opacity: 0;
+  translate: 12px 0;
+  transition:
+    color 0.4s ease,
+    opacity 0.2s ease,
+    translate 0.3s ease;
+}
+.cfab.is-open .cfab__menu .cfab__label {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    color 0.4s ease,
+    opacity 0.7s ease calc(var(--i) * 110ms + 380ms),
+    translate 0.9s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 110ms + 380ms);
+}
+
+.cfab__item {
+  /* Pill: label on the left, icon in a coloured disc on the right (lined up over the main button) */
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: var(--cfab-item);
+  margin: 0;
+  padding: 0 4px 0 15px;
+  overflow: hidden;
+  border: 1px solid rgba(201, 168, 106, 0.45);
+  border-radius: 9999px;
+  background: rgba(6, 15, 13, 0.9);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: var(--cfab-cream);
+  font: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  isolation: isolate;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.26);
+  transition:
+    translate 0.5s var(--cfab-ease),
+    border-color 0.4s ease,
+    box-shadow 0.5s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Hover fill: the header CONTACT US button's colour (#b6a96e) sweeps in from the icon side */
+.cfab__item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--cfab-gold-line);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.55s var(--cfab-ease);
+}
+
+.cfab__label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: color 0.4s ease;
+}
+
+.cfab__icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--cfab-item) - 8px);
+  height: calc(var(--cfab-item) - 8px);
+  border-radius: 9999px;
+  transition:
+    transform 0.55s var(--cfab-ease),
+    background-color 0.4s ease,
+    color 0.4s ease;
+}
+.cfab__icon svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+.cfab__item--call .cfab__icon {
   background: var(--cfab-gold);
   color: var(--cfab-forest);
 }
-.cfab__item--wa {
+.cfab__item--wa .cfab__icon {
   background: #25d366;
+  color: #fff;
 }
-.cfab__item--enq {
+.cfab__item--enq .cfab__icon {
   background: var(--cfab-cream);
   color: var(--cfab-forest);
 }
 
 .cfab__item:hover,
 .cfab__item:focus-visible {
-  transform: scale(1.1);
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.32);
+  translate: -4px 0;
+  border-color: var(--cfab-gold-line);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.34);
+}
+.cfab__item:hover::before,
+.cfab__item:focus-visible::before {
+  transform: scaleX(1);
+}
+.cfab__item:hover .cfab__label,
+.cfab__item:focus-visible .cfab__label {
+  color: #fff;
+}
+.cfab__item:hover .cfab__icon,
+.cfab__item:focus-visible .cfab__icon {
+  background: var(--cfab-forest);
+  color: var(--cfab-gold);
+  transform: rotate(-12deg) scale(1.06);
 }
 
 .cfab__item:focus-visible,
 .cfab__toggle:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 3px;
-}
-
-/* Hover hint on devices with a pointer */
-@media (hover: hover) {
-  .cfab__item::after {
-    content: attr(data-tip);
-    position: absolute;
-    right: calc(100% + 12px);
-    top: 50%;
-    padding: 5px 10px;
-    border-radius: 6px;
-    background: rgba(2, 57, 26, 0.92);
-    color: #fff;
-    font-size: 12px;
-    line-height: 1.3;
-    letter-spacing: 0.02em;
-    white-space: nowrap;
-    opacity: 0;
-    transform: translate(6px, -50%);
-    transition:
-      opacity 0.2s ease,
-      transform 0.2s ease;
-    pointer-events: none;
-  }
-  .cfab__item:hover::after,
-  .cfab__item:focus-visible::after {
-    opacity: 1;
-    transform: translate(0, -50%);
-  }
 }
 
 /* ---------------- main button ---------------- */
@@ -157,7 +234,7 @@
   height: var(--cfab-size);
   margin: 0;
   padding: 0;
-  border: 1px solid var(--cfab-gold-line);
+  border: 0;
   border-radius: 9999px;
   background: var(--cfab-forest);
   color: var(--cfab-gold);
@@ -184,6 +261,30 @@
   opacity: 0;
 }
 
+/* Opening: one soft gold halo breathes out of the button */
+.cfab__toggle::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(255, 201, 78, 0.7);
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+}
+.cfab.is-open .cfab__toggle::after {
+  animation: cfab-halo 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes cfab-halo {
+  from {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.75);
+  }
+}
+
 .cfab__toggle:hover {
   transform: translateY(-3px) scale(1.06);
   box-shadow: 0 10px 26px rgba(2, 57, 26, 0.45);
@@ -200,8 +301,8 @@
   align-items: center;
   justify-content: center;
   transition:
-    opacity 0.25s ease,
-    transform 0.35s var(--cfab-ease);
+    opacity 0.35s ease,
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .cfab__toggle-close {
   opacity: 0;
@@ -231,7 +332,7 @@
 @media (min-width: 768px) {
   .cfab {
     --cfab-size: 58px;
-    --cfab-item: 50px;
+    --cfab-item: 40px;
     right: 24px;
     bottom: 24px;
   }
@@ -239,7 +340,7 @@
 @media (min-width: 1280px) {
   .cfab {
     --cfab-size: 62px;
-    --cfab-item: 52px;
+    --cfab-item: 42px;
     right: 32px;
     bottom: 32px;
   }
@@ -733,8 +834,16 @@ html.cfab-lock body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .cfab.is-open .cfab__toggle::after {
+    animation: none;
+  }
   .cfab__menu li,
   .cfab.is-open .cfab__menu li,
+  .cfab__item svg,
+  .cfab.is-open .cfab__item svg,
+  .cfab__menu .cfab__label,
+  .cfab.is-open .cfab__menu .cfab__label,
+  .cfab__item,
   .cfab__item,
   .cfab__toggle,
   .cfab__toggle-open,

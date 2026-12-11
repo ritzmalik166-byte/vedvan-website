@@ -209,19 +209,8 @@
   }
 
   /* ---------- enquiry form (validation + sending: js/enquiry.js) ---------- */
-  var SUBMIT_LABEL = { "site-visit": "Request site visit", "private-presentation": "Request presentation", brochure: "Get the brochure" };
   function initEnquiry() {
     var form = $("enquiry-form");
-    function syncType() {
-      var t = form.querySelector("input[name=enquiryType]:checked").value;
-      $("enq-submit").textContent = SUBMIT_LABEL[t];
-      $("enq-date-field").hidden = t === "brochure";
-    }
-    form.addEventListener("change", function (e) {
-      if (e.target.name === "enquiryType") syncType();
-    });
-    syncType();
-
     window.VedvanEnquiry.attach(form, {
       wrap: function (input) {
         return input.closest(".enq-field");
