@@ -633,6 +633,8 @@ textarea.contact-input:focus,
 /* Grey panel from the frame (a placeholder for an image); desktop only */
 .contact-faq__panel {
   display: none;
+  width: 100%;
+  object-fit: cover;
   background-color: #d9d9d9;
 }
 

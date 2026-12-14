@@ -96,7 +96,7 @@
 
 .page-hero__img {
   position: absolute;
-  inset: 0 0 auto;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -319,10 +319,6 @@
   /* Hero: 557px tall; the photo is 640px tall (cropped by the section), like the frames */
   .page-hero {
     height: 557px;
-  }
-
-  .page-hero__img {
-    height: 640px;
   }
 
   .page-hero__mist {
