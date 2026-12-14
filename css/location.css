@@ -88,7 +88,7 @@
     --loc-gold-text: #b6a96e;
     --loc-pin: #b6a96e;
     --loc-rule: rgb(174 135 82 / 0.32);
-    --loc-muted: #02391a;
+    --loc-muted: #333;
   
     /* Font stacks */
     --loc-font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
@@ -153,7 +153,7 @@
     border: 0;
     background: none;
     font-family: var(--loc-font-body);
-    /* City names: 22px at every screen size */
+    /* City names: 22px, 24px from lg up */
     font-size: 22px;
     font-weight: 400;
     line-height: 1.12;
@@ -438,6 +438,14 @@
   @media (min-width: 64rem) {
     .location__title {
       font-size: 36px;
+    }
+
+    .location__list li {
+      padding-bottom: 10px;
+    }
+
+    .location__item {
+      font-size: 24px;
     }
 
     .location {

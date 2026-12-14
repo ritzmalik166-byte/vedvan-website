@@ -2,4 +2,17 @@
 @import "tailwindcss" source(none);
 @import "./tailwind.theme.css";
 
+/* Every page that loads css/tailwind.css: a class used on only one of them is still compiled */
 @source "../index.html";
+@source "../about.html";
+@source "../contact.html";
+@source "../404.html";
+/* Scripts that add Tailwind classes at runtime (e.g. sr-only on the text reveal and the location list) */
+@source "../js/home.animation.js";
+@source "../js/location.js";
+@source "../js/home.nav.js";
+@source "../js/contact.js";
+@source "../js/not-found.js";
+@source "../js/enquiry.js";
+@source "../js/contact-fab.js";
+@source "../js/page-transition.js";
