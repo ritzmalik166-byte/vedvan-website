@@ -104,7 +104,7 @@
   }
 
   function syncBell() {
-    var n = badgeNum("nav-unread") + badgeNum("nav-enquiries");
+    var n = badgeNum("nav-unread") + badgeNum("nav-enquiries") + badgeNum("nav-careers");
     var c = $("bell-count");
     c.textContent = n > 99 ? "99+" : n;
     c.hidden = !n;
@@ -125,8 +125,10 @@
     var alerts = [];
     var pending = badgeNum("nav-pending");
     var enq = badgeNum("nav-enquiries");
+    var car = badgeNum("nav-careers");
     if (pending) alerts.push(alertRow("#users", "i-clock", "Waiting for approval", pending, "warn"));
     if (enq) alerts.push(alertRow("#enquiries", "i-inbox", "New enquiries", $("nav-enquiries").textContent, "gold"));
+    if (car) alerts.push(alertRow("#careers", "i-briefcase", "New job applications", $("nav-careers").textContent, "gold"));
     $("bell-alerts").innerHTML = alerts.join("");
 
     var list = $("bell-list");

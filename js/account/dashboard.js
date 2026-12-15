@@ -124,6 +124,8 @@
 
     // New-enquiry badge in the navigation (dashboard.enquiries.js)
     if (hasPerm("enquiries.view") && window.VedvanEnquiriesDash) window.VedvanEnquiriesDash.startBadge();
+    // New-application badge (dashboard.careers.js)
+    if (hasPerm("careers.view") && window.VedvanCareersDash) window.VedvanCareersDash.startBadge();
 
     $("loader").hidden = true;
     $("app").hidden = false;
@@ -151,7 +153,7 @@
   }
 
   var ADMIN_VIEWS = ["overview", "users", "permissions", "notifications"];
-  var VIEW_FEATURE = { blogs: "blogs", "blog-analytics": "analytics", "blog-activity": "activity", enquiries: "enquiries" };
+  var VIEW_FEATURE = { blogs: "blogs", "blog-analytics": "analytics", "blog-activity": "activity", enquiries: "enquiries", careers: "careers" };
   function route() {
     var view = location.hash.slice(1) || (isAdmin ? "overview" : "profile");
     if (ADMIN_VIEWS.indexOf(view) !== -1 && !isAdmin) view = "profile";
@@ -173,6 +175,7 @@
     if (view === "notifications") loadNotes();
     if ((view === "blogs" || view === "blog-analytics" || view === "blog-activity") && window.VedvanBlogsDash) window.VedvanBlogsDash.show(view);
     if (view === "enquiries" && window.VedvanEnquiriesDash) window.VedvanEnquiriesDash.show();
+    if (view === "careers" && window.VedvanCareersDash) window.VedvanCareersDash.show();
   }
 
   /* ---------------- profile ---------------- */
@@ -497,7 +500,7 @@
     return allFeatures;
   }
 
-  var FEATURE_NAMES = { blogs: "Blogs", analytics: "Blog analytics", activity: "Dashboard activities", enquiries: "Enquiries" };
+  var FEATURE_NAMES = { blogs: "Blogs", analytics: "Blog analytics", activity: "Dashboard activities", enquiries: "Enquiries", careers: "Careers" };
   function featureBadges(keys) {
     return (keys || [])
       .map(function (k) {

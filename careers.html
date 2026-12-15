@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Careers | Vedvan</title>
+    <link rel="icon" type="image/png" href="assets/logos/logo-icn2.png" />
+    <meta
+      name="description"
+      content="Build a career rooted in nature and wellness. Explore roles at Vedvan and apply online with your résumé."
+    />
+
+    <link rel="preload" href="assets/fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/roboto-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/updates2/Vedvan-Website-Images-About-US-1440-557px.jpg" as="image" />
+
+    <!-- Header, footer and motion are shared with the homepage -->
+    <link rel="stylesheet" href="css/tailwind.css" />
+    <link rel="stylesheet" href="css/home.style.css" />
+    <link rel="stylesheet" href="css/contact-fab.css" />
+    <link rel="stylesheet" href="css/page-transition.css" />
+    <link rel="stylesheet" href="css/page.css" />
+    <link rel="stylesheet" href="css/contact.css" />
+    <link rel="stylesheet" href="css/careers.css" />
+
+    <!-- Welcome intro once per session; a short reveal after an in-site page transition -->
+    <script>
+      (function (root) {
+        try {
+          var leftAt = Number(sessionStorage.getItem("vedvan:transition"));
+          if (leftAt && Date.now() - leftAt < 10000)
+            root.classList.add("is-transitioning");
+          else if (!sessionStorage.getItem("vedvan:intro"))
+            root.classList.add("is-intro");
+        } catch (e) {
+          root.classList.add("is-intro");
+        }
+      })(document.documentElement);
+    </script>
+
+    <script src="js/env.js" defer></script>
+    <script src="js/enquiry.js" defer></script>
+    <script src="js/home.nav.js" defer></script>
+    <script src="js/careers.js" defer></script>
+    <script src="js/vendor/gsap.min.js" defer></script>
+    <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="js/vendor/lenis.min.js" defer></script>
+    <script src="js/home.animation.js" defer></script>
+    <script src="js/contact-fab.js" defer></script>
+    <script src="js/page-transition.js" defer></script>
+  </head>
+  <body class="bg-white font-sans text-ink antialiased">
+    <!-- Welcome intro / page transition overlay (see css/page-transition.css) -->
+    <div class="page-transition js-page-transition" aria-hidden="true">
+      <span class="page-transition__layer page-transition__layer--accent"></span>
+      <span class="page-transition__layer"></span>
+      <div class="page-transition__brand">
+        <span class="page-transition__glow"></span>
+        <img
+          src="assets/logos/vedvan-latest-logo-yellow.png"
+          alt=""
+          width="800"
+          height="255"
+          fetchpriority="high"
+          class="page-transition__logo"
+        />
+        <span class="page-transition__line"></span>
+      </div>
+    </div>
+
+    <!-- Site header -->
+    <header
+      id="site-header"
+      class="fixed inset-x-0 top-0 z-30 border-b border-[rgba(183,183,183,0.2)]"
+    >
+      <div class="site-container flex items-center justify-between py-[12.5px]">
+        <a
+          href="index.html"
+          class="js-header-logo shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+        >
+          <img
+            src="assets/logos/vedvan-latest-logo-yellow.png"
+            alt="Vedvan — Elemental living"
+            width="191"
+            height="61"
+            class="h-12 w-auto md:h-[61px]"
+          />
+        </a>
+
+        <nav
+          aria-label="Primary"
+          class="js-header-nav hidden items-center gap-6 lg:flex xl:gap-[38px]"
+        >
+          <ul
+            class="flex items-center gap-6 text-base leading-[normal] text-white xl:gap-[38px]"
+          >
+          <li>
+            <a
+              href="about.html"
+              class="hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              >ABOUT US</a
+            >
+          </li>
+            <li>
+              <a
+                href="index.html#experience"
+                class="hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >EXPERIENCE</a
+              >
+            </li>
+            <li>
+              <a
+                href="index.html#wellness-community"
+                class="hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >WELLNESS</a
+              >
+            </li>
+            <li>
+              <a
+                href="index.html#community"
+                class="hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >RESIDENCES</a
+              >
+            </li>
+            <li>
+              <a
+                href="blogs.html"
+                class="hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >BLOGS</a
+              >
+            </li>
+          </ul>
+          <a
+            href="contact.html"
+            class="js-header-cta bubble-btn cursor-pointer border border-gold px-[27px] py-[9.5px] text-base font-semibold leading-[normal] text-white"
+          >
+            CONTACT US
+          </a>
+        </nav>
+
+        <button
+          type="button"
+          class="js-nav-toggle flex size-11 cursor-pointer flex-col items-center justify-center gap-[5px] lg:hidden focus-visible:outline-2 focus-visible:outline-white"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Open menu"
+        >
+          <span class="h-0.5 w-6 bg-white"></span>
+          <span class="h-0.5 w-6 bg-white"></span>
+          <span class="h-0.5 w-6 bg-white"></span>
+        </button>
+      </div>
+
+      <div id="mobile-menu" class="bg-[#0c1611]/95 lg:hidden">
+        <div class="mobile-menu-inner">
+          <nav
+            aria-label="Mobile"
+            class="site-container flex flex-col gap-1 pb-6 pt-2"
+          >
+          <a href="about.html" class="py-3 text-base text-white"
+          >ABOUT US</a
+        >
+            <a href="index.html#experience" class="py-3 text-base text-white"
+              >EXPERIENCE</a
+            >
+            <a href="index.html#wellness-community" class="py-3 text-base text-white"
+              >WELLNESS</a
+            >
+            <a href="index.html#community" class="py-3 text-base text-white"
+              >RESIDENCES</a
+            >
+            <a href="blogs.html" class="py-3 text-base text-white"
+              >BLOGS</a
+            >
+          
+            <a
+              href="contact.html"
+              class="mt-3 bg-gold px-7 py-3 text-center text-base font-semibold text-white"
+              >CONTACT US</a
+            >
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="page contact careers js-page">
+      <!-- Section 1: page hero -->
+      <section class="page-hero contact-hero" aria-labelledby="careers-title">
+        <img
+          src="assets/updates2/Vedvan-Website-Images-About-US-1440-557px.jpg"
+          alt=""
+          width="1440"
+          height="557"
+          fetchpriority="high"
+          class="page-hero__img js-hero-image"
+        />
+        <span class="page-hero__shade" aria-hidden="true"></span>
+        <span class="page-hero__mist" aria-hidden="true"></span>
+        <span class="page-hero__top" aria-hidden="true"></span>
+
+        <div class="page-hero__content">
+          <p class="page-eyebrow page-eyebrow--light page-eyebrow--rules">Careers</p>
+          <h1 class="page-hero__title page-display" id="careers-title">Grow Your Career With Vedvan</h1>
+          <ol class="page-crumbs" aria-label="Breadcrumb">
+            <li><a href="index.html">Home</a></li>
+            <li class="page-crumbs__sep" aria-hidden="true">/</li>
+            <li aria-current="page">Careers</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Section 2: why Vedvan -->
+      <section class="contact-touch" aria-labelledby="why-title">
+        <span class="contact-touch__watermark" aria-hidden="true"></span>
+        <div class="page-wrap">
+          <div class="page-section-intro js-reveal-block">
+            <p class="page-eyebrow page-eyebrow--rules js-reveal-line">Life at Vedvan</p>
+            <h2 class="page-display js-reveal-line" id="why-title">Work Where Nature Leads</h2>
+            <p class="page-section-intro__lead js-reveal-line">
+              We are building a 25-acre community around wellness, nature and mindful living, and we are looking for people who share that spirit.
+            </p>
+          </div>
+
+          <ul class="contact-cards" role="list">
+            <li class="contact-card js-reveal-block">
+              <span class="contact-card__icon js-reveal-line" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V12"/><path d="M12 12C12 7 8 4 3 4c0 5 4 8 9 8Z"/><path d="M12 15c0-4 3-7 9-7 0 4-3 7-9 7Z"/></svg>
+              </span>
+              <h3 class="contact-card__title page-display js-reveal-line">Rooted in Purpose</h3>
+              <p class="contact-card__text js-reveal-line">Help build a community where preventive living and nature come first.</p>
+            </li>
+            <li class="contact-card js-reveal-block">
+              <span class="contact-card__icon js-reveal-line" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              </span>
+              <h3 class="contact-card__title page-display js-reveal-line">Wellness at Work</h3>
+              <p class="contact-card__text js-reveal-line">Balanced days, green surroundings and the same rituals we design for residents.</p>
+            </li>
+            <li class="contact-card js-reveal-block">
+              <span class="contact-card__icon js-reveal-line" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg>
+              </span>
+              <h3 class="contact-card__title page-display js-reveal-line">Grow With Us</h3>
+              <p class="contact-card__text js-reveal-line">Learning, mentorship and room to take ownership as the estate grows.</p>
+            </li>
+            <li class="contact-card js-reveal-block">
+              <span class="contact-card__icon js-reveal-line" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg>
+              </span>
+              <h3 class="contact-card__title page-display js-reveal-line">A Close-Knit Team</h3>
+              <p class="contact-card__text js-reveal-line">A small, thoughtful team where every voice is heard and every idea counts.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Section 3: areas we hire for -->
+      <section class="careers-roles" aria-labelledby="roles-title">
+        <div class="page-wrap">
+          <div class="page-section-intro js-reveal-block">
+            <p class="page-eyebrow page-eyebrow--rules js-reveal-line">Open Roles</p>
+            <h2 class="page-display js-reveal-line" id="roles-title">Find Your Place in Our Team</h2>
+            <p class="page-section-intro__lead js-reveal-line">
+              Don't see your role listed? Apply anyway and choose "Other". We keep every application on file.
+            </p>
+          </div>
+
+          <ul class="careers-roles__list" role="list">
+            <li class="careers-role js-reveal-block">
+              <div class="careers-role__body js-reveal-line">
+                <h3 class="careers-role__title page-display">Sales &amp; Relationship Management</h3>
+                <p class="careers-role__text">Guide families through the Vedvan story and host private visits to the estate.</p>
+                <p class="careers-role__meta">Noida · Full time</p>
+              </div>
+              <a class="contact-link careers-role__apply js-reveal-line" href="#apply" data-position="Sales &amp; Relationship Management">Apply Now <span aria-hidden="true">→</span></a>
+            </li>
+            <li class="careers-role js-reveal-block">
+              <div class="careers-role__body js-reveal-line">
+                <h3 class="careers-role__title page-display">Marketing &amp; Communications</h3>
+                <p class="careers-role__text">Shape how the world discovers Vedvan across brand, digital and events.</p>
+                <p class="careers-role__meta">Noida · Full time</p>
+              </div>
+              <a class="contact-link careers-role__apply js-reveal-line" href="#apply" data-position="Marketing &amp; Communications">Apply Now <span aria-hidden="true">→</span></a>
+            </li>
+            <li class="careers-role js-reveal-block">
+              <div class="careers-role__body js-reveal-line">
+                <h3 class="careers-role__title page-display">Wellness &amp; Hospitality</h3>
+                <p class="careers-role__text">Curate yoga, Ayurveda, forest bathing and the everyday rituals of the community.</p>
+                <p class="careers-role__meta">On site · Full time</p>
+              </div>
+              <a class="contact-link careers-role__apply js-reveal-line" href="#apply" data-position="Wellness &amp; Hospitality">Apply Now <span aria-hidden="true">→</span></a>
+            </li>
+            <li class="careers-role js-reveal-block">
+              <div class="careers-role__body js-reveal-line">
+                <h3 class="careers-role__title page-display">Architecture &amp; Design</h3>
+                <p class="careers-role__text">Design biophilic homes and landscapes that sit lightly on the land.</p>
+                <p class="careers-role__meta">Noida / On site · Full time</p>
+              </div>
+              <a class="contact-link careers-role__apply js-reveal-line" href="#apply" data-position="Architecture &amp; Design">Apply Now <span aria-hidden="true">→</span></a>
+            </li>
+            <li class="careers-role js-reveal-block">
+              <div class="careers-role__body js-reveal-line">
+                <h3 class="careers-role__title page-display">Project Management &amp; Engineering</h3>
+                <p class="careers-role__text">Deliver the estate on time, with care for quality and the environment.</p>
+                <p class="careers-role__meta">On site · Full time</p>
+              </div>
+              <a class="contact-link careers-role__apply js-reveal-line" href="#apply" data-position="Project Management &amp; Engineering">Apply Now <span aria-hidden="true">→</span></a>
+            </li>
+            <li class="careers-role js-reveal-block">
+              <div class="careers-role__body js-reveal-line">
+                <h3 class="careers-role__title page-display">Customer Experience</h3>
+                <p class="careers-role__text">Be the trusted voice for our residents, from first booking to handover and beyond.</p>
+                <p class="careers-role__meta">Noida · Full time</p>
+              </div>
+              <a class="contact-link careers-role__apply js-reveal-line" href="#apply" data-position="Customer Experience">Apply Now <span aria-hidden="true">→</span></a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Section 4: application form -->
+      <section class="contact-enquiry careers-apply" id="apply" aria-labelledby="apply-title">
+        <div class="page-wrap contact-enquiry__grid">
+          <div class="page-framed contact-enquiry__media js-reveal-block">
+            <span class="page-framed__outline" aria-hidden="true"></span>
+            <div class="page-framed__photo">
+              <img
+                src="assets/updates2/Vedvan-Website-Images-About-Us-560-620px.jpg"
+                alt="Lush greenery around the Vedvan estate"
+                width="560"
+                height="620"
+                loading="lazy"
+                class="js-reveal-image"
+                data-reveal-from="left"
+              />
+            </div>
+            <aside class="contact-note js-reveal-line" aria-label="How we hire">
+              <p class="page-eyebrow page-eyebrow--lead">How We Hire</p>
+              <p class="contact-note__title page-display">Every application is read by a person</p>
+              <p class="contact-note__text">
+                If your profile is a match, our team will call you within two weeks to plan a conversation and a visit to the estate.
+              </p>
+            </aside>
+          </div>
+
+          <div class="contact-form-col js-reveal-block">
+            <h2 class="contact-form-col__title page-display js-reveal-line" id="apply-title">Apply to Join Vedvan</h2>
+            <p class="contact-form-col__lead js-reveal-line">
+              Share your details and résumé. A cover letter is optional but always welcome.
+            </p>
+
+            <form class="contact-form careers-form js-careers-form js-reveal-line" novalidate>
+              <div class="contact-fields">
+                <div class="contact-field">
+                  <label class="contact-label" for="cr-name">Full name <span class="careers-req" aria-hidden="true">*</span></label>
+                  <input class="contact-input" id="cr-name" name="name" type="text" autocomplete="name" placeholder="Enter your full name" required />
+                </div>
+                <div class="contact-field">
+                  <label class="contact-label" for="cr-phone">Phone number <span class="careers-req" aria-hidden="true">*</span></label>
+                  <div class="contact-input contact-input--phone">
+                    <span aria-hidden="true">+91</span>
+                    <input id="cr-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Enter your number" required />
+                  </div>
+                </div>
+                <div class="contact-field contact-field--wide">
+                  <label class="contact-label" for="cr-email">Email address <span class="careers-req" aria-hidden="true">*</span></label>
+                  <input class="contact-input" id="cr-email" name="email" type="email" autocomplete="email" placeholder="Enter your email" required />
+                </div>
+                <div class="contact-field">
+                  <label class="contact-label" for="cr-position">Position <span class="careers-req" aria-hidden="true">*</span></label>
+                  <div class="contact-input contact-input--icon">
+                    <select id="cr-position" name="position" required>
+                      <option value="">Choose a role</option>
+                      <option value="Sales &amp; Relationship Management">Sales &amp; Relationship Management</option>
+                      <option value="Marketing &amp; Communications">Marketing &amp; Communications</option>
+                      <option value="Wellness &amp; Hospitality">Wellness &amp; Hospitality</option>
+                      <option value="Architecture &amp; Design">Architecture &amp; Design</option>
+                      <option value="Project Management &amp; Engineering">Project Management &amp; Engineering</option>
+                      <option value="Finance &amp; Administration">Finance &amp; Administration</option>
+                      <option value="Customer Experience">Customer Experience</option>
+                      <option value="Other">Other</option>
+                    </select>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                  </div>
+                </div>
+                <div class="contact-field">
+                  <label class="contact-label" for="cr-experience">Experience <span class="careers-req" aria-hidden="true">*</span></label>
+                  <div class="contact-input contact-input--icon">
+                    <select id="cr-experience" name="experience" required>
+                      <option value="">Choose your experience</option>
+                      <option value="Fresher">Fresher</option>
+                      <option value="0-2 years">0 – 2 years</option>
+                      <option value="2-5 years">2 – 5 years</option>
+                      <option value="5-10 years">5 – 10 years</option>
+                      <option value="10+ years">10+ years</option>
+                    </select>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                  </div>
+                </div>
+
+                <div class="contact-field contact-field--wide">
+                  <span class="contact-label" id="cr-resume-label">Résumé (PDF, max 5 MB) <span class="careers-req" aria-hidden="true">*</span></span>
+                  <label class="careers-drop js-resume-drop" for="cr-resume">
+                    <input class="careers-drop__input" id="cr-resume" name="resume" type="file" accept="application/pdf,.pdf" aria-labelledby="cr-resume-label" required />
+                    <span class="careers-drop__icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 18v-6"/><path d="m9 14 3-3 3 3"/></svg>
+                    </span>
+                    <span class="careers-drop__empty">
+                      <strong>Click to upload</strong> or drag and drop your résumé<br />
+                      <small>PDF only, up to 5 MB</small>
+                    </span>
+                    <span class="careers-drop__file" hidden>
+                      <strong class="js-resume-name"></strong>
+                      <small class="js-resume-size"></small>
+                    </span>
+                    <button type="button" class="careers-drop__remove js-resume-remove" aria-label="Remove selected résumé" hidden>
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                    </button>
+                  </label>
+                </div>
+
+                <div class="contact-field contact-field--wide">
+                  <label class="contact-label" for="cr-cover">Cover letter <span class="careers-optional">(optional)</span></label>
+                  <textarea class="contact-input contact-input--area careers-cover" id="cr-cover" name="coverLetter" rows="6" maxlength="5000" placeholder="Tell us about yourself and why you would like to join Vedvan"></textarea>
+                  <p class="careers-counter" aria-live="polite"><span class="js-cover-count">0</span> / 5000</p>
+                </div>
+              </div>
+
+              <div class="contact-consent">
+                <label class="contact-check">
+                  <input type="checkbox" name="consent" id="cr-consent" />
+                  <span class="contact-check__box" aria-hidden="true">
+                    <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 6.2 2.3 2.3L9.5 3.8"/></svg>
+                  </span>
+                  <span>I agree that Vedvan may store my details and résumé to review my application. Read our <a href="#">Privacy Policy</a>.</span>
+                </label>
+              </div>
+
+              <div class="careers-progress js-careers-progress" hidden>
+                <div class="careers-progress__bar" role="progressbar" aria-label="Upload progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="js-progress-fill"></span></div>
+                <p class="careers-progress__text js-progress-text">Uploading…</p>
+              </div>
+
+              <p class="contact-status" id="careers-status" role="status" aria-live="polite" hidden></p>
+
+              <button type="submit" class="page-btn page-btn--on-light bubble-btn bubble-btn--cta contact-submit careers-submit" id="careers-submit">
+                <span class="careers-spinner" aria-hidden="true"></span>
+                <span class="js-careers-submit-label">Submit Application</span>
+              </button>
+            </form>
+
+            <div class="careers-success js-careers-success" tabindex="-1" hidden>
+              <span class="careers-success__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              </span>
+              <h3 class="careers-success__title page-display">Application Received</h3>
+              <p class="careers-success__text js-careers-success-text"></p>
+              <button type="button" class="contact-link careers-success__again js-careers-again">Submit another application <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer" class="px-5 pb-12 pt-16 md:px-12">
+      <div class="mx-auto flex max-w-[1280px] flex-col items-center gap-[30px]">
+        <a
+          href="index.html"
+          class="js-footer-logo focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+        >
+          <img
+            src="assets/logos/vedvan-latest-logo-yellow.png"
+            alt="Vedvan — Elemental living"
+            width="266"
+            height="85"
+            loading="lazy"
+            class="h-[85px] w-[266px]"
+          />
+        </a>
+
+        <nav aria-label="Footer" class="pb-10">
+          <ul
+            class="flex flex-wrap justify-center gap-x-10 gap-y-4 text-xs uppercase leading-4 tracking-[1.2px] text-white/70"
+          >
+            <li>
+              <a
+                href="about.html"
+                class="hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >ABOUT US</a
+              >
+            </li>
+            <li>
+              <a
+                href="index.html#experience"
+                class="hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >EXPERIENCE</a
+              >
+            </li>
+            <li>
+              <a
+                href="index.html#wellness-community"
+                class="hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >WELLNESS</a
+              >
+            </li>
+            <li>
+              <a
+                href="index.html#community"
+                class="hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >RESIDENCES</a
+              >
+            </li>
+            <li>
+              <a
+                href="blogs.html"
+                class="hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >BLOGS</a
+              >
+            </li>
+            <li>
+              <a
+                href="contact.html"
+                class="hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >CONTACT US</a
+              >
+            </li>
+            <li>
+              <a
+                href="careers.html"
+                aria-current="page"
+                class="hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >CAREERS</a
+              >
+            </li>
+          </ul>
+        </nav>
+
+        <ul class="flex items-center gap-6" aria-label="Social media">
+          <li>
+            <a
+              href="#"
+              aria-label="Instagram"
+              class="flex size-9 items-center justify-center rounded-full border border-white/20 hover:border-white/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              ><img
+                src="assets/icons/instagram.svg"
+                alt=""
+                width="16"
+                height="16"
+                class="size-4"
+            /></a>
+          </li>
+          <li>
+            <a
+              href="#"
+              aria-label="Facebook"
+              class="flex size-9 items-center justify-center rounded-full border border-white/20 hover:border-white/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              ><img
+                src="assets/icons/facebook.svg"
+                alt=""
+                width="16"
+                height="16"
+                class="size-4"
+            /></a>
+          </li>
+          <li>
+            <a
+              href="#"
+              aria-label="YouTube"
+              class="flex size-9 items-center justify-center rounded-full border border-white/20 hover:border-white/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              ><img
+                src="assets/icons/youtube.svg"
+                alt=""
+                width="16"
+                height="16"
+                class="size-4"
+            /></a>
+          </li>
+          <li>
+            <a
+              href="#"
+              aria-label="LinkedIn"
+              class="flex size-9 items-center justify-center rounded-full border border-white/20 hover:border-white/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              ><img
+                src="assets/icons/linkedin.svg"
+                alt=""
+                width="16"
+                height="16"
+                class="size-4"
+            /></a>
+          </li>
+          <li>
+            <a
+              href="#"
+              aria-label="X (Twitter)"
+              class="flex size-9 items-center justify-center rounded-full border border-white/20 hover:border-white/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              ><img
+                src="assets/icons/x.svg"
+                alt=""
+                width="16"
+                height="16"
+                class="size-4"
+            /></a>
+          </li>
+        </ul>
+
+        <div
+          class="flex w-full flex-col items-center gap-4 border-t border-white/10 pt-[33px] text-center text-[11px] leading-[16.5px] tracking-[0.55px] lg:flex-row lg:justify-between lg:text-left"
+        >
+          <p class="font-jakarta text-white/50">
+            © 2026 Vedvan. All Rights Reserved. Digital Media Planned by Ritz
+            Media World.
+          </p>
+          <ul
+            class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-inter"
+          >
+            <li>
+              <span class="text-white/50">Privacy Policy</span>
+            </li>
+            <li class="font-jakarta text-white/50" aria-hidden="true">•</li>
+            <li>
+              <span class="text-white/50">Terms &amp; Conditions</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+  </body>
+</html>

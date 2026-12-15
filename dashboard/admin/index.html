@@ -12,6 +12,7 @@
     <script src="../../js/account/dashboard.js" defer></script>
     <script src="../../js/account/dashboard.blogs.js" defer></script>
     <script src="../../js/account/dashboard.enquiries.js" defer></script>
+    <script src="../../js/account/dashboard.careers.js" defer></script>
     <script src="../../js/account/dashboard.shell.js" defer></script>
   </head>
   <body>
@@ -39,6 +40,7 @@
         <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
         <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8z"/></symbol>
         <symbol id="i-trend" viewBox="0 0 24 24"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></symbol>
+        <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="13" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2.5 13h19"/></symbol>
         <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
       </defs>
     </svg>
@@ -63,6 +65,7 @@
           <a href="#blog-analytics" data-feature="analytics" data-tip="Blog analytics" data-short="Analytics" hidden><svg class="ico"><use href="#i-chart" /></svg><span class="nav-text">Blog analytics</span></a>
           <a href="#blog-activity" data-feature="activity" data-tip="Dashboard activities" data-short="Activity" hidden><svg class="ico"><use href="#i-activity" /></svg><span class="nav-text">Dashboard activities</span></a>
           <a href="#enquiries" data-feature="enquiries" data-tip="Enquiries" hidden><svg class="ico"><use href="#i-inbox" /></svg><span class="nav-text">Enquiries</span> <span class="badge badge--gold" id="nav-enquiries" title="New enquiries" hidden></span></a>
+          <a href="#careers" data-feature="careers" data-tip="Career applications" data-short="Careers" hidden><svg class="ico"><use href="#i-briefcase" /></svg><span class="nav-text">Careers</span> <span class="badge badge--gold" id="nav-careers" title="New applications" hidden></span></a>
           <a href="#permissions" data-admin data-tip="Permissions"><svg class="ico"><use href="#i-shield" /></svg><span class="nav-text">Permissions</span></a>
           <a href="#notifications" data-admin data-tip="Notifications" data-short="Alerts"><svg class="ico"><use href="#i-bell" /></svg><span class="nav-text">Notifications</span> <span class="badge badge--gold" id="nav-unread" hidden></span></a>
         </nav>
@@ -464,6 +467,47 @@
           </div>
         </section>
 
+        <!-- ============ Career applications (careers.view) ============ -->
+        <section data-view="careers" hidden>
+          <div class="dash__top">
+            <div>
+              <h1>Career applications</h1>
+              <p>Job applications and résumés sent from the website's Careers page.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="toolbar">
+              <div class="tabs" id="car-tabs" style="margin: 0">
+                <button data-status="" class="is-active">All <span class="tab-count" data-count="all"></span></button>
+                <button data-status="NEW">New <span class="tab-count" data-count="NEW"></span></button>
+                <button data-status="REVIEWING">Reviewing <span class="tab-count" data-count="REVIEWING"></span></button>
+                <button data-status="SHORTLISTED">Shortlisted <span class="tab-count" data-count="SHORTLISTED"></span></button>
+                <button data-status="REJECTED">Rejected <span class="tab-count" data-count="REJECTED"></span></button>
+                <button data-status="HIRED">Hired <span class="tab-count" data-count="HIRED"></span></button>
+              </div>
+              <div class="enq-filters">
+                <select class="input" id="car-position" aria-label="Position">
+                  <option value="">All positions</option>
+                </select>
+                <select class="input" id="car-sort" aria-label="Sort">
+                  <option value="newest">Newest first</option>
+                  <option value="oldest">Oldest first</option>
+                </select>
+                <input class="input" type="search" id="car-search" placeholder="Search name, email, phone…" />
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="enq-table car-table">
+                <thead>
+                  <tr><th>Applicant</th><th>Position</th><th>Résumé</th><th>Received</th><th>Status</th><th></th></tr>
+                </thead>
+                <tbody id="car-body"></tbody>
+              </table>
+            </div>
+            <div class="pager" id="car-pager"></div>
+          </div>
+        </section>
+
         <!-- ============ Blog analytics ============ -->
         <section data-view="blog-analytics" hidden>
           <div class="dash__top">
@@ -615,6 +659,52 @@
           <button class="btn btn--ghost btn--danger-ghost enq-dialog__delete" type="button" id="enq-d-delete">Delete</button>
           <button class="btn btn--ghost" value="cancel" formnovalidate>Close</button>
           <button class="btn btn--primary" type="submit" value="save" id="enq-d-save">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Career application details -->
+    <dialog id="car-dialog" class="enq-dialog car-dialog">
+      <form method="dialog" id="car-form">
+        <div class="dialog__body">
+          <div class="enq-dialog__head">
+            <div>
+              <h3 id="car-d-name">Application</h3>
+              <p id="car-d-sub"></p>
+            </div>
+            <span id="car-d-badge"></span>
+          </div>
+          <dl class="enq-details" id="car-d-list"></dl>
+          <div class="car-resume" id="car-d-resume">
+            <span class="car-resume__icon" aria-hidden="true"><svg class="ico"><use href="#i-blog" /></svg></span>
+            <span class="car-resume__text"><strong id="car-d-file">resume.pdf</strong><small id="car-d-size"></small></span>
+            <button class="btn btn--ghost btn--sm" type="button" id="car-d-view">View</button>
+            <button class="btn btn--primary btn--sm" type="button" id="car-d-download">Download</button>
+          </div>
+          <div class="car-cover" id="car-d-cover-wrap">
+            <span class="car-cover__label">Cover letter</span>
+            <p class="car-cover__text" id="car-d-cover"></p>
+          </div>
+          <div class="field">
+            <label for="car-d-status">Status</label>
+            <select id="car-d-status">
+              <option value="NEW">New</option>
+              <option value="REVIEWING">Reviewing</option>
+              <option value="SHORTLISTED">Shortlisted</option>
+              <option value="REJECTED">Rejected</option>
+              <option value="HIRED">Hired</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="car-d-notes">Team notes <span class="hint">(only visible in the dashboard)</span></label>
+            <textarea id="car-d-notes" rows="3" maxlength="2000" placeholder="e.g. Phone screen on 18 Dec, strong hospitality background"></textarea>
+          </div>
+          <p class="enq-dialog__meta" id="car-d-meta"></p>
+        </div>
+        <div class="dialog__foot">
+          <button class="btn btn--ghost btn--danger-ghost enq-dialog__delete" type="button" id="car-d-delete">Delete</button>
+          <button class="btn btn--ghost" value="cancel" formnovalidate>Close</button>
+          <button class="btn btn--primary" type="submit" value="save" id="car-d-save">Save</button>
         </div>
       </form>
     </dialog>

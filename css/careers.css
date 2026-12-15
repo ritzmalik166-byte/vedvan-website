@@ -1,0 +1,404 @@
+/*
+ * Careers page (careers.html). Built on the contact page: hero, value cards, framed image and the
+ * form fields come from css/page.css + css/contact.css. This file adds the roles grid, the résumé
+ * drop zone, the cover-letter counter, the upload progress / loading button and the success panel.
+ */
+
+/* Labels are visible here (the contact form relies on placeholders; selects and the upload need a label) */
+.careers-form .contact-label {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--page-heading);
+}
+
+.careers-req {
+  color: #b3261e;
+}
+
+.careers-optional {
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  text-transform: none;
+  color: var(--contact-placeholder);
+}
+
+.careers-form .contact-input select {
+  color: var(--page-heading);
+}
+
+/* ---------- Section 3: roles ---------- */
+
+.careers-roles {
+  background-color: #fff;
+  padding-block: 0 calc(64 * var(--m));
+}
+
+.careers-roles__list {
+  display: grid;
+  gap: 16px;
+  margin-top: calc(40 * var(--m));
+  padding: 0;
+  list-style: none;
+}
+
+.careers-role {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 28px;
+  border: 1px solid var(--contact-line);
+  border-top: 2px solid var(--page-gold);
+  background-color: #fcfbf8;
+  transition:
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.careers-role:hover {
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+.careers-role__title {
+  font-size: 22px;
+  line-height: 30px;
+  color: var(--page-heading);
+}
+
+.careers-role__text {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.careers-role__meta {
+  margin-top: 14px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--page-muted);
+}
+
+.careers-role__apply {
+  align-self: flex-start;
+  margin-top: 0;
+}
+
+/* ---------- Section 4: résumé drop zone ---------- */
+
+.careers-drop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 88px;
+  padding: 18px 48px 18px 18px;
+  border: 1px dashed #b9c0b6;
+  background-color: #fff;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--page-muted);
+  cursor: pointer;
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.careers-drop:hover,
+.careers-drop.is-dragover {
+  border-color: var(--page-gold);
+  background-color: #fffbf4;
+}
+
+.careers-drop:focus-within {
+  border-color: var(--page-gold);
+  box-shadow: 0 0 0 3px rgba(201, 168, 106, 0.18);
+}
+
+.careers-drop.has-file {
+  border-style: solid;
+  border-color: var(--page-gold);
+  background-color: #fffbf4;
+}
+
+.careers-drop[aria-invalid="true"],
+.careers-drop.is-invalid {
+  border-color: #c4483b;
+  background-color: rgba(196, 72, 59, 0.04);
+}
+
+/* Visually hidden, still focusable and clickable through the label */
+.careers-drop__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.careers-drop__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--page-gold);
+  border-radius: 50%;
+  color: var(--page-bronze);
+}
+
+.careers-drop__empty strong,
+.careers-drop__file strong {
+  color: var(--page-heading);
+  font-weight: 600;
+}
+
+.careers-drop__empty small,
+.careers-drop__file small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--contact-placeholder);
+}
+
+.careers-drop__file {
+  min-width: 0;
+}
+
+.careers-drop__file strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.careers-drop__file[hidden],
+.careers-drop__empty[hidden],
+.careers-drop__remove[hidden] {
+  display: none;
+}
+
+.careers-drop__remove {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-top: -16px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--page-muted);
+  cursor: pointer;
+}
+
+.careers-drop__remove:hover {
+  background-color: rgba(0, 0, 0, 0.06);
+  color: #b3261e;
+}
+
+.careers-drop__remove:focus-visible {
+  outline: 2px solid var(--page-bronze);
+  outline-offset: 2px;
+}
+
+.careers-cover {
+  height: 168px;
+}
+
+.careers-counter {
+  margin: -4px 0 0;
+  font-size: 12px;
+  text-align: right;
+  color: var(--contact-placeholder);
+}
+
+.careers-counter.is-near {
+  color: var(--page-bronze);
+}
+
+/* ---------- Upload progress + loading button ---------- */
+
+.careers-progress {
+  margin-top: 20px;
+}
+
+.careers-progress__bar {
+  height: 4px;
+  overflow: hidden;
+  background-color: #e6e9e3;
+}
+
+.careers-progress__bar span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background-color: var(--page-gold);
+  transition: width 0.2s ease;
+}
+
+/* Waiting for the server once the file is sent: a sliding bar */
+.careers-progress.is-processing .careers-progress__bar span {
+  width: 35% !important;
+  animation: careers-slide 1.1s ease-in-out infinite;
+}
+
+@keyframes careers-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
+.careers-progress__text {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--page-muted);
+}
+
+.careers-spinner {
+  display: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: careers-spin 0.7s linear infinite;
+}
+
+.careers-submit.is-loading .careers-spinner {
+  display: inline-block;
+}
+
+@keyframes careers-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.careers-form.is-sending .contact-fields,
+.careers-form.is-sending .contact-consent {
+  opacity: 0.6;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+/* ---------- Success panel ---------- */
+
+.careers-success {
+  margin-top: 32px;
+  padding: 36px 28px;
+  border: 1px solid rgba(201, 168, 106, 0.6);
+  background-color: #fffbf4;
+  text-align: center;
+  outline: none;
+}
+
+.careers-success__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: var(--page-heading);
+  color: #fff;
+}
+
+.careers-success__title {
+  margin-top: 18px;
+  font-size: 28px;
+  line-height: 36px;
+  color: var(--page-heading);
+}
+
+.careers-success__text {
+  max-width: 440px;
+  margin: 10px auto 0;
+  font-size: 16px;
+  line-height: 25.6px;
+}
+
+.careers-success__again {
+  margin-top: 20px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .careers-role,
+  .careers-progress__bar span {
+    transition: none;
+  }
+  .careers-progress.is-processing .careers-progress__bar span,
+  .careers-spinner {
+    animation-duration: 2.5s;
+  }
+}
+
+/* ---------- Tablet ---------- */
+
+@media (min-width: 768px) {
+  .careers-roles__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .careers-role__title {
+    font-size: 24px;
+    line-height: 32px;
+  }
+}
+
+/* ---------- Desktop: scaled like the rest of the inner pages ---------- */
+
+@media (min-width: 1024px) {
+  .careers-roles {
+    padding-block: 0 calc(120 * var(--s));
+  }
+
+  .careers-roles__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: calc(28 * var(--s));
+    margin-top: calc(64 * var(--s));
+  }
+
+  .careers-role {
+    padding: calc(36 * var(--s)) calc(32 * var(--s));
+  }
+
+  .careers-role__title {
+    font-size: calc(24 * var(--s));
+    line-height: calc(32 * var(--s));
+  }
+
+  .careers-role__text {
+    font-size: max(14px, calc(16 * var(--s)));
+    line-height: 1.6;
+  }
+
+  .careers-form .contact-label {
+    font-size: max(11px, calc(12 * var(--s)));
+  }
+
+  .careers-cover {
+    height: calc(168 * var(--s));
+    min-height: 140px;
+  }
+
+  .careers-success {
+    padding: calc(48 * var(--s)) calc(40 * var(--s));
+  }
+}
