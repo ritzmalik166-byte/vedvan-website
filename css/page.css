@@ -55,6 +55,11 @@
   color: var(--page-gold);
 }
 
+/* Hero eyebrows (About, Contact, Careers) sit on a photo: white text */
+.page-hero .page-eyebrow--light {
+  color: #fff;
+}
+
 .page-eyebrow--rules::before,
 .page-eyebrow--rules::after {
   content: "";

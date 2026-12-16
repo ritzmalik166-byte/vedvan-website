@@ -134,6 +134,9 @@ h3 {
 .eyebrow--light {
   color: var(--gold);
 }
+.hero .eyebrow--light {
+  color: #fff;
+}
 .btn-gold {
   display: inline-flex;
   align-items: center;
